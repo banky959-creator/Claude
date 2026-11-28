@@ -32,6 +32,7 @@ ffmpeg -i video_music.mp4 -i voiceover.mp3 -filter_complex "[1:a]aresample=44100
 - YouTube Shorts go to channel `UCLF44Avgk1MKiC7NZAitMlQ` ("The Unsaid", @theunsaideg).
   To post one, stage the file with `upload_local_file` in the Composio workbench, upload it with `YOUTUBE_UPLOAD_VIDEO` as private (title ending in `#shorts`, category 22), then switch it to public at posting time with `YOUTUBE_UPDATE_VIDEO`.
 - The owner approves every reel before it goes up.
+- The YouTube API has a daily quota and each upload uses a lot of it, which resets around 10:00 Cairo. Upload at most one or two videos a day.
 - Post at 23:00 Cairo time (21:00 UTC).
 
 ## Comments
@@ -40,7 +41,7 @@ Reply briefly and warmly, in the page's voice. If a comment mentions self-harm o
 ## Log
 | Date | Folder | Hook | Status |
 |---|---|---|---|
-| 2026-11-28 | posts/2026-11-28-deleted-messages | كام مرة كتبت رسالة… ومسحتها؟ | approved, scheduled for 23:00 Cairo (IG container 17967459315078740; YT Short okxBjNDePQ8, private until 23:00) |
+| 2026-11-28 | posts/2026-11-28-deleted-messages | كام مرة كتبت رسالة… ومسحتها؟ | IG published 2026-11-28 23:00 Cairo: https://www.instagram.com/reel/DgSFqTLhOjU/ · YT Short okxBjNDePQ8 still private (API quota hit; retry 29 Nov 10:30 Cairo) |
 
 ### Old Instagram reels reposted as YouTube Shorts
 | Instagram reel | Short | Goes public |
