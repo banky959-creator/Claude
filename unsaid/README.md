@@ -1,0 +1,41 @@
+# The Unsaid (@the.unsaid.eg): content playbook
+
+Notes for running the page: making the daily reels, publishing them, and replying to comments.
+
+## Voice and style
+- Egyptian Arabic (عامية مصرية), short lines, quiet and honest. Topics: overthinking, late nights, the things people don't say.
+- Visuals: navy night palette (`#090D20` to `#18203E`), white line-art stick figures, accent yellow `#F5B942`, Cairo font.
+- 1080x1920, 30 fps, 18 to 25 seconds.
+
+## Rules every reel follows
+1. The hook is fully readable on frame 0. No fade-in on the first line.
+2. Something moves on screen at all times: camera drift, the character breathing, particles, text pops.
+3. The strongest line lands before about 15 seconds.
+4. It ends on a "send it to someone" line, because shares are what drive reach.
+5. Audio sits around -14 LUFS integrated (measure it with `ffmpeg -af ebur128`). The music ducks under the voiceover.
+6. The caption has a hook line and a question or a send prompt, then 3 to 5 niche Arabic hashtags.
+
+## Voiceover
+ElevenLabs, model `eleven_v4`, voice "Genzahgh Egypt voice" (`K8FOFikqnvN14gWsgd9R`), one take per reel.
+Find where the phrases fall with `silencedetect`, then time the scenes to them.
+
+## Mixing the audio (music track from make.py plus the voiceover)
+```
+ffmpeg -i video_music.mp4 -i voiceover.mp3 -filter_complex "[1:a]aresample=44100,loudnorm=I=-14:TP=-2,adelay=200|200,apad[vo];[0:a]volume=0.22[mu];[vo]asplit[vo1][vo2];[mu][vo1]sidechaincompress=threshold=0.05:ratio=4:attack=20:release=300[duck];[duck][vo2]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-13:TP=-1.5,volume=1.7dB,alimiter=limit=0.85[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -shortest reel.mp4
+```
+
+## Publishing
+- The video has to be at a public URL. It gets committed here, and Instagram downloads it from
+  `https://cdn.jsdelivr.net/gh/banky959-creator/Claude@<commit-sha>/unsaid/posts/<folder>/reel.mp4`.
+- Publishing goes through the Composio Instagram tools: `INSTAGRAM_POST_IG_USER_MEDIA` (with `share_to_feed: true`), then `INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH`.
+- Reels published through the API go to everyone, followers included. The API can't post trial reels or share a trial reel to followers, so the owner does those in the app.
+- The owner approves every reel before it goes up.
+- Post at 23:00 Cairo time (21:00 UTC).
+
+## Comments
+Reply briefly and warmly, in the page's voice. If a comment mentions self-harm or suicide, don't reply. Flag it to the owner straight away.
+
+## Log
+| Date | Folder | Hook | Status |
+|---|---|---|---|
+| 2026-11-28 | posts/2026-11-28-deleted-messages | كام مرة كتبت رسالة… ومسحتها؟ | approved, scheduled for 23:00 Cairo |
