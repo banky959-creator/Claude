@@ -29,7 +29,7 @@ ffmpeg -i video_music.mp4 -i voiceover.mp3 -filter_complex "[1:a]aresample=44100
   `https://cdn.jsdelivr.net/gh/banky959-creator/Claude@<commit-sha>/unsaid/posts/<folder>/reel.mp4`.
 - Publishing goes through the Composio Instagram tools: `INSTAGRAM_POST_IG_USER_MEDIA` (with `share_to_feed: true`), then `INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH`.
 - Reels published through the API go to everyone, followers included. The API can't post trial reels or share a trial reel to followers, so the owner does those in the app.
-- YouTube Shorts go to channel `UCLF44Avgk1MKiC7NZAitMlQ`. Its display name is still "Khaled Gad": the API can't change a channel name, so the owner changes it in YouTube Studio.
+- YouTube Shorts go to channel `UCLF44Avgk1MKiC7NZAitMlQ` ("The Unsaid", @theunsaideg).
   To post one, stage the file with `upload_local_file` in the Composio workbench, upload it with `YOUTUBE_UPLOAD_VIDEO` as private (title ending in `#shorts`, category 22), then switch it to public at posting time with `YOUTUBE_UPDATE_VIDEO`.
 - The owner approves every reel before it goes up.
 - Post at 23:00 Cairo time (21:00 UTC).
