@@ -41,3 +41,10 @@ Reply briefly and warmly, in the page's voice. If a comment mentions self-harm o
 | Date | Folder | Hook | Status |
 |---|---|---|---|
 | 2026-11-28 | posts/2026-11-28-deleted-messages | كام مرة كتبت رسالة… ومسحتها؟ | approved, scheduled for 23:00 Cairo (IG container 17967459315078740; YT Short okxBjNDePQ8, private until 23:00) |
+
+### Old Instagram reels reposted as YouTube Shorts
+| Instagram reel | Short | Goes public |
+|---|---|---|
+| 2026-11-24, insomnia (late-night scrolling) | 3J7ukZTW1Xg | 2026-11-29 18:00 Cairo |
+| 2026-11-26, "إنت مش زهقان" | iHHc51l2ep0 | 2026-11-30 18:00 Cairo |
+| 2026-11-27, "عامل إيه؟" | hdhEjh-zm-M | 2026-12-01 18:00 Cairo |
