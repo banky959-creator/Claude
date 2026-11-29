@@ -41,11 +41,12 @@ Reply briefly and warmly, in the page's voice. If a comment mentions self-harm o
 ## Log
 | Date | Folder | Hook | Status |
 |---|---|---|---|
-| 2026-11-28 | posts/2026-11-28-deleted-messages | كام مرة كتبت رسالة… ومسحتها؟ | IG published 2026-11-28 23:00 Cairo: https://www.instagram.com/reel/DgSFqTLhOjU/ · YT Short okxBjNDePQ8 still private (API quota hit; retry 29 Nov 10:30 Cairo) |
+| 2026-11-28 | posts/2026-11-28-deleted-messages | كام مرة كتبت رسالة… ومسحتها؟ | IG published 2026-11-28 23:00 Cairo: https://www.instagram.com/reel/DgSFqTLhOjU/ · YT Short okxBjNDePQ8 shows as "Deleted video" (checked 29 Nov) |
 
 ### Old Instagram reels reposted as YouTube Shorts
-| Instagram reel | Short | Goes public |
+YouTube is on hold. By the morning of 29 Nov, all four uploads from 28 Nov were listed as "Deleted video" on the channel. Don't upload again until the owner confirms.
+| Instagram reel | Short | Status |
 |---|---|---|
-| 2026-11-24, insomnia (late-night scrolling) | 3J7ukZTW1Xg | 2026-11-29 18:00 Cairo |
-| 2026-11-26, "إنت مش زهقان" | iHHc51l2ep0 | 2026-11-30 18:00 Cairo |
-| 2026-11-27, "عامل إيه؟" | hdhEjh-zm-M | 2026-12-01 18:00 Cairo |
+| 2026-11-24, insomnia (late-night scrolling) | 3J7ukZTW1Xg | shows as \"Deleted video\" (checked 29 Nov) |
+| 2026-11-26, "إنت مش زهقان" | iHHc51l2ep0 | shows as \"Deleted video\" (checked 29 Nov) |
+| 2026-11-27, "عامل إيه؟" | hdhEjh-zm-M | shows as \"Deleted video\" (checked 29 Nov) |
