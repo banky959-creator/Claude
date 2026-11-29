@@ -7,6 +7,19 @@ Notes for running the page: making the daily reels, publishing them, and replyin
 - Visuals: navy night palette (`#090D20` to `#18203E`), white line-art stick figures, accent yellow `#F5B942`, Cairo font.
 - 1080x1920, 30 fps, 18 to 25 seconds.
 
+## Scenes
+Rotate the setting. Don't use the bedroom again unless the owner asks for it, and never use the same setting two reels in a row. Keep the same night palette and stick-figure style, but build a new background each time:
+- A car at night in the rain: wipers, a wet windshield, city lights blurred outside, the phone glowing on the wheel. This one matches the page's profile picture.
+- A balcony over the city, with Cairo Tower in the distance, apartment windows lighting up and going dark, maybe tea steaming.
+- A café table at the end of the night: an empty chair across, two cups, staff stacking chairs.
+- A metro or microbus window, with lights streaking past and the reflection showing in the glass.
+- A street walk under streetlights, the figure passing light to light, shadow stretching and shrinking.
+- A rooftop: a water tank, laundry lines moving, the skyline.
+- An office desk after hours: one lamp on, the rest of the office dark.
+- The kitchen at 3am: only the fridge light on.
+- The Nile bridge (Qasr El Nil vibe), with boats' lights on the water.
+Pick whichever setting serves the story, and say which one you picked when sending the reel for approval.
+
 ## Rules every reel follows
 1. The hook is fully readable on frame 0. No fade-in on the first line.
 2. Something moves on screen at all times: camera drift, the character breathing, particles, text pops.
