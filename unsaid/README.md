@@ -30,7 +30,7 @@ ffmpeg -i video_music.mp4 -i voiceover.mp3 -filter_complex "[1:a]aresample=44100
 - Publishing goes through the Composio Instagram tools: `INSTAGRAM_POST_IG_USER_MEDIA` (with `share_to_feed: true`), then `INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH`.
 - Reels published through the API go to everyone, followers included. The API can't post trial reels or share a trial reel to followers, so the owner does those in the app.
 - YouTube Shorts go to channel `UCLF44Avgk1MKiC7NZAitMlQ` ("The Unsaid", @theunsaideg).
-  To post one, stage the file with `upload_local_file` in the Composio workbench, upload it with `YOUTUBE_UPLOAD_VIDEO` as private (title ending in `#shorts`, category 22), then switch it to public at posting time with `YOUTUBE_UPDATE_VIDEO`.
+  To post one, stage the file with `upload_local_file` in the Composio workbench, upload it with `YOUTUBE_MULTIPART_UPLOAD_VIDEO` as private (not `YOUTUBE_UPLOAD_VIDEO`, whose uploads fail with "Can't process file"). Poll `videos?part=status` until it reads processed (title ending in `#shorts`, category 22), then switch it to public at posting time with `YOUTUBE_UPDATE_VIDEO`.
 - The owner approves every reel before it goes up.
 - The YouTube API has a daily quota and each upload uses a lot of it, which resets around 10:00 Cairo. Upload at most one or two videos a day.
 - Post at 23:00 Cairo time (21:00 UTC).
@@ -41,10 +41,10 @@ Reply briefly and warmly, in the page's voice. If a comment mentions self-harm o
 ## Log
 | Date | Folder | Hook | Status |
 |---|---|---|---|
-| 2026-11-28 | posts/2026-11-28-deleted-messages | كام مرة كتبت رسالة… ومسحتها؟ | IG published 2026-11-28 23:00 Cairo: https://www.instagram.com/reel/DgSFqTLhOjU/ · YT Short okxBjNDePQ8 shows as "Deleted video" (checked 29 Nov) |
+| 2026-11-28 | posts/2026-11-28-deleted-messages | كام مرة كتبت رسالة… ومسحتها؟ | IG published 2026-11-28 23:00 Cairo: https://www.instagram.com/reel/DgSFqTLhOjU/ · YT Short https://youtube.com/shorts/R-Y48FxcZ30 (public 29 Nov; the first upload okxBjNDePQ8 failed) |
 
 ### Old Instagram reels reposted as YouTube Shorts
-YouTube is on hold. By the morning of 29 Nov, all four uploads from 28 Nov were listed as "Deleted video" on the channel. Don't upload again until the owner confirms.
+The first uploads, made with YOUTUBE_UPLOAD_VIDEO on 28 Nov, all failed on YouTube's side ("Upload failed: Can't process file"). They were re-uploaded on 29 Nov with YOUTUBE_MULTIPART_UPLOAD_VIDEO and processed fine.
 | Instagram reel | Short | Status |
 |---|---|---|
 | 2026-11-24, insomnia (late-night scrolling) | 3J7ukZTW1Xg | shows as \"Deleted video\" (checked 29 Nov) |
