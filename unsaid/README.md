@@ -55,7 +55,7 @@ Reply briefly and warmly, in the page's voice. If a comment mentions self-harm o
 | Date | Folder | Hook | Status |
 |---|---|---|---|
 | 2026-11-28 | posts/2026-11-28-deleted-messages | كام مرة كتبت رسالة… ومسحتها؟ | IG published 2026-11-28 23:00 Cairo: https://www.instagram.com/reel/DgSFqTLhOjU/ · YT Short https://youtube.com/shorts/R-Y48FxcZ30 (public 29 Nov; the first upload okxBjNDePQ8 failed) |
-| 2026-11-29 | posts/2026-11-29-strong-friend | إنت الصاحب اللي الكل بيكلمه لما يتعب | IG published 2026-11-29 23:00 Cairo: https://www.instagram.com/reel/DgVsBo4hKq_/ · YT Short uploaded private on 29 Nov (the timed-out call went through); goes public 30 Nov 10:20 Cairo if the owner has not already done it |
+| 2026-11-29 | posts/2026-11-29-strong-friend | إنت الصاحب اللي الكل بيكلمه لما يتعب | IG published 2026-11-29 23:00 Cairo: https://www.instagram.com/reel/DgVsBo4hKq_/ · YT Short https://youtube.com/shorts/XmIYbbf54_M (public; owner made it public on 29 Nov) |
 
 ### Old Instagram reels reposted as YouTube Shorts
 The first uploads, made with YOUTUBE_UPLOAD_VIDEO on 28 Nov, all failed on YouTube's side ("Upload failed: Can't process file"). They were re-uploaded on 29 Nov with YOUTUBE_MULTIPART_UPLOAD_VIDEO and processed fine.
