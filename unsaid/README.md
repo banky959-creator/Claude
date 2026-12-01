@@ -63,6 +63,6 @@ Reply briefly and warmly, in the page's voice. If a comment mentions self-harm o
 The first uploads, made with YOUTUBE_UPLOAD_VIDEO on 28 Nov, all failed on YouTube's side ("Upload failed: Can't process file"). They were re-uploaded on 29 Nov with YOUTUBE_MULTIPART_UPLOAD_VIDEO and processed fine.
 | Instagram reel | Short | Status |
 |---|---|---|
-| 2026-11-24, insomnia (late-night scrolling) | 3J7ukZTW1Xg | shows as \"Deleted video\" (checked 29 Nov) |
-| 2026-11-26, "إنت مش زهقان" | iHHc51l2ep0 | shows as \"Deleted video\" (checked 29 Nov) |
-| 2026-11-27, "عامل إيه؟" | hdhEjh-zm-M | shows as \"Deleted video\" (checked 29 Nov) |
+| 2026-11-24, insomnia (late-night scrolling) | JP2344Zc8Uo (old failed upload 3J7ukZTW1Xg deleted) | public 2026-11-29 18:00 Cairo |
+| 2026-11-26, "إنت مش زهقان" | 5HnOUQm7iyM (old failed upload iHHc51l2ep0 deleted) | public 2026-11-30 18:00 Cairo |
+| 2026-11-27, "عامل إيه؟" | 7q8Gu6UPsO8 (old failed upload hdhEjh-zm-M deleted) | still private: the 1 Dec 18:00 release hit the API quota; retry 2 Dec 10:20 Cairo |
