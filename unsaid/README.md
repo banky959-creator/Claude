@@ -51,6 +51,16 @@ ffmpeg -i video_music.mp4 -i voiceover.mp3 -filter_complex "[1:a]aresample=44100
 ## Comments
 Reply briefly and warmly, in the page's voice. If a comment mentions self-harm or suicide, don't reply. Flag it to the owner straight away.
 
+## Experiment: short format (started 2 Dec, owner approved)
+Why: across the first five reels, reach stayed at roughly 115-190 per reel, average watch time was 4.6-7.2s, and there were no comments. Viewers leave in the first few seconds.
+Rules for the test:
+- 7-8 seconds, one line, one scene.
+- The core line is fully on screen within 0.5s, and it opens with a direct question or a punchy statement aimed at the viewer.
+- The voiceover is optional, one sentence at most.
+- The end card is about 1.5s, with an easy comment prompt (one word or an emoji).
+Baseline for regular reels (Instagram reach / avg watch): 187/6.7s, 118/4.8s, 164/6.4s, 138/4.6s.
+Compare the [SHORT] reels against that baseline after about 5 of them. The owner may add a trending sound in the app after posting.
+
 ## Log
 | Date | Folder | Hook | Status |
 |---|---|---|---|
