@@ -68,6 +68,7 @@ Compare the [SHORT] reels against that baseline after about 5 of them. The owner
 | 2026-11-29 | posts/2026-11-29-strong-friend | إنت الصاحب اللي الكل بيكلمه لما يتعب | IG published 2026-11-29 23:00 Cairo: https://www.instagram.com/reel/DgVsBo4hKq_/ · YT Short https://youtube.com/shorts/XmIYbbf54_M (public; owner made it public on 29 Nov) |
 | 2026-11-30 | posts/2026-11-30-car-downstairs (setting: car in the rain) | بتوصل تحت البيت… وبتفضل قاعد في العربية | IG published 2026-11-30 23:00 Cairo: https://www.instagram.com/reel/DgYEQliB44f/ · YT Short https://youtube.com/shorts/gEOrrbyOgXU (public 1 Dec) |
 | 2026-12-01 | posts/2026-12-01-balcony-windows (setting: balcony, Cairo Tower) | كل شباك منوّر قدامك… فاكر إن اللي جواه مرتاح | IG published 2026-12-01 23:00 Cairo: https://www.instagram.com/reel/DgaOdl0qmPu/ · YT Short https://youtube.com/shorts/v5X-lDmrz2U (public 2 Dec) |
+| 2026-12-02 | [SHORT] posts/2026-12-02-fridge-3am (setting: kitchen at 3am, 8s) | بتفتح التلاجة الساعة 3… ومش جعان؟ | waiting for approval |
 
 ### Old Instagram reels reposted as YouTube Shorts
 The first uploads, made with YOUTUBE_UPLOAD_VIDEO on 28 Nov, all failed on YouTube's side ("Upload failed: Can't process file"). They were re-uploaded on 29 Nov with YOUTUBE_MULTIPART_UPLOAD_VIDEO and processed fine.
