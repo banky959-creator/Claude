@@ -23,7 +23,7 @@ Reply to the owner in Egyptian Arabic.
 ## Scheduled tasks
 They fire into the ORIGINAL session (`session_019bSwiYRBX1hHVkDBYLMeUM`).
 - `trig_018vQmH4H9PXsA3uZLgLtn7x`: the daily run at 12:43 Cairo. It pulls insights, replies to comments, makes the day's reel and sends it for approval.
-- `trig_01VhTzKNuwzFFQLDbwPcHBnn`: one-off, 2 Dec 23:00 Cairo. It publishes the fridge reel (Instagram container `17967811050078740`, YouTube `1oOcPAjLwks`).
+- The one-off fridge publish task already ran: it went up on 2 Dec at 23:00 on both Instagram and YouTube.
 
 To move the daily run to a new session: create a new daily scheduled task there with the same prompt (read it with `get_trigger`), then disable the old one with `update_trigger enabled=false`.
 
