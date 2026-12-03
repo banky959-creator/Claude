@@ -21,7 +21,8 @@ Reply to the owner in Egyptian Arabic.
   5. Keep each workbench cell short, because the call times out at 60 seconds.
 
 ## Scheduled tasks
-- `trig_018vQmH4H9PXsA3uZLgLtn7x`: the daily run at 12:43 Cairo (fires into the original session `session_019bSwiYRBX1hHVkDBYLMeUM`). **Disabled on 3 Dec** while moving it to session `session_019bSwiZqt6FYhqT4ahKDNEr`; creating the new recurring task there was blocked by the permission classifier, so it's pending the owner allowing `mcp__claude-code-remote__create_trigger`. Until then there is NO active daily run. (`send_later` one-offs do work.)
+- `trig_01DAAjXcr9RNc9KPmMBCwVfi`: the daily run at 12:43 Cairo, firing into session `session_019bSwiZqt6FYhqT4ahKDNEr`. It pulls insights, replies to comments, makes the day's reel and sends it for approval. Allowed via `.claude/settings.json` (create_trigger allow rule).
+- `trig_018vQmH4H9PXsA3uZLgLtn7x`: the old daily run (original session `session_019bSwiYRBX1hHVkDBYLMeUM`), disabled 3 Dec. Leave it off.
 - `trig_015hjzunUNx8j7n2X5nriazD`: one-off, 3 Dec 23:00 Cairo, publishes the metro-earphones reel on IG and YT.
 - The one-off fridge publish task already ran: it went up on 2 Dec at 23:00 on both Instagram and YouTube.
 
