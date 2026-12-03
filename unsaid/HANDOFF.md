@@ -21,8 +21,8 @@ Reply to the owner in Egyptian Arabic.
   5. Keep each workbench cell short, because the call times out at 60 seconds.
 
 ## Scheduled tasks
-They fire into the ORIGINAL session (`session_019bSwiYRBX1hHVkDBYLMeUM`).
-- `trig_018vQmH4H9PXsA3uZLgLtn7x`: the daily run at 12:43 Cairo. It pulls insights, replies to comments, makes the day's reel and sends it for approval.
+- `trig_018vQmH4H9PXsA3uZLgLtn7x`: the daily run at 12:43 Cairo (fires into the original session `session_019bSwiYRBX1hHVkDBYLMeUM`). **Disabled on 3 Dec** while moving it to session `session_019bSwiZqt6FYhqT4ahKDNEr`; creating the new recurring task there was blocked by the permission classifier, so it's pending the owner allowing `mcp__claude-code-remote__create_trigger`. Until then there is NO active daily run. (`send_later` one-offs do work.)
+- `trig_015hjzunUNx8j7n2X5nriazD`: one-off, 3 Dec 23:00 Cairo, publishes the metro-earphones reel on IG and YT.
 - The one-off fridge publish task already ran: it went up on 2 Dec at 23:00 on both Instagram and YouTube.
 
 To move the daily run to a new session: create a new daily scheduled task there with the same prompt (read it with `get_trigger`), then disable the old one with `update_trigger enabled=false`.
