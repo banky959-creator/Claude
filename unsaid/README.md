@@ -70,6 +70,7 @@ Compare the [SHORT] reels against that baseline after about 5 of them. The owner
 | 2026-12-01 | posts/2026-12-01-balcony-windows (setting: balcony, Cairo Tower) | كل شباك منوّر قدامك… فاكر إن اللي جواه مرتاح | IG published 2026-12-01 23:00 Cairo: https://www.instagram.com/reel/DgaOdl0qmPu/ · YT Short https://youtube.com/shorts/v5X-lDmrz2U (public 2 Dec) |
 | 2026-12-02 | [SHORT] posts/2026-12-02-fridge-3am (setting: kitchen at 3am, 8s) | بتفتح التلاجة الساعة 3… ومش جعان؟ | IG published 2026-12-02 23:00 Cairo: https://www.instagram.com/reel/DgcYGACTiVb/ · YT Short https://youtube.com/shorts/1oOcPAjLwks (public 2 Dec) |
 | 2026-12-03 | [SHORT] posts/2026-12-03-metro-earphones (setting: metro window at night, 8s) | حاطط السماعات… ومفيش حاجة شغالة؟ | IG published 2026-12-03 23:00 Cairo: https://www.instagram.com/reel/DgesfjEuXSz/ · YT Short https://youtube.com/shorts/VylU_XayJ0I (public by 4 Dec 10:20 Cairo; the 23:00 flip hit quotaExceeded) |
+| 2026-12-04 | [SHORT] posts/2026-12-04-long-way-home (setting: street walk under streetlights, 8s) | بتاخد الطريق الطويل للبيت… وإنت عارف الأقصر؟ | awaiting owner approval |
 
 ### Old Instagram reels reposted as YouTube Shorts
 The first uploads, made with YOUTUBE_UPLOAD_VIDEO on 28 Nov, all failed on YouTube's side ("Upload failed: Can't process file"). They were re-uploaded on 29 Nov with YOUTUBE_MULTIPART_UPLOAD_VIDEO and processed fine.
