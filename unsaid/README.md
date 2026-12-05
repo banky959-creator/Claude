@@ -46,7 +46,7 @@ ffmpeg -i video_music.mp4 -i voiceover.mp3 -filter_complex "[1:a]aresample=44100
   To post one, stage the file with `upload_local_file` in the Composio workbench, upload it with `YOUTUBE_MULTIPART_UPLOAD_VIDEO` as private (not `YOUTUBE_UPLOAD_VIDEO`, whose uploads fail with "Can't process file"). Poll `videos?part=status` until it reads processed (title ending in `#shorts`, category 22), then switch it to public at posting time with `YOUTUBE_UPDATE_VIDEO`.
 - The owner approves every reel before it goes up.
 - The YouTube API has a daily quota and each upload uses a lot of it, which resets around 10:00 Cairo. Upload at most one or two videos a day.
-- Post at 23:00 Cairo time (21:00 UTC).
+- Post at 23:00 Cairo time (21:00 UTC). If the owner approves after 23:00 has already passed, publish right away (owner's call, 5 Dec); don't hold it for the next night.
 
 ## Comments
 Reply briefly and warmly, in the page's voice. If a comment mentions self-harm or suicide, don't reply. Flag it to the owner straight away.

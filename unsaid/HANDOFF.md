@@ -36,5 +36,6 @@ To move the daily run to a new session: create a new daily scheduled task there 
   - No more bedroom scenes. Rotate settings and don't repeat the previous reel's setting.
   - Every reel needs constant motion and loud audio (about -14 LUFS).
   - Use the phone/chat-bubble UI; it performs best.
+  - If approval comes after 23:00 Cairo, publish immediately instead of waiting for the next night.
   - The owner wants to be reminded to share trial reels and to add trending sounds in the app.
 - **Comments:** reply warmly. Never reply to comments about self-harm or suicide; flag them to the owner right away.
