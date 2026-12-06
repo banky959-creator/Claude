@@ -4,7 +4,7 @@ Start here if you're a new session taking over. Read `unsaid/README.md` next; it
 
 ## What this is
 I run the Instagram page **@the.unsaid.eg** ("The Unsaid") and its YouTube channel **The Unsaid** (@theunsaideg, channel id `UCLF44Avgk1MKiC7NZAitMlQ`) for the owner. It's Egyptian-Arabic mental-health and overthinking content.
-Each reel is an animated stick-figure piece rendered in Python (PIL + ffmpeg) at 1080x1920, with an ElevenLabs voiceover. The owner must approve every reel ("انشر") before it's published.
+Each reel is an animated stick-figure piece rendered in Python (PIL + ffmpeg) at 1080x1920, with an ElevenLabs voiceover. Until 6 Dec the owner approved every reel ("انشر"). Since 6 Dec the owner handed the channel over: publish on your own judgment and report after.
 Reply to the owner in Egyptian Arabic.
 
 ## Accounts and tools
@@ -21,7 +21,7 @@ Reply to the owner in Egyptian Arabic.
   5. Keep each workbench cell short, because the call times out at 60 seconds.
 
 ## Scheduled tasks
-- `trig_01DAAjXcr9RNc9KPmMBCwVfi`: the daily run at 12:43 Cairo, firing into session `session_019bSwiZqt6FYhqT4ahKDNEr`. It pulls insights, replies to comments, makes the day's reel and sends it for approval. Allowed via `.claude/settings.json` (create_trigger allow rule).
+- `trig_01DAAjXcr9RNc9KPmMBCwVfi`: the daily run at 12:43 Cairo, firing into session `session_019bSwiZqt6FYhqT4ahKDNEr`. It pulls insights, replies to comments, makes the day's reel, publishes it, and reports to the owner. Allowed via `.claude/settings.json` (create_trigger allow rule).
 - `trig_018vQmH4H9PXsA3uZLgLtn7x`: the old daily run (original session `session_019bSwiYRBX1hHVkDBYLMeUM`), disabled 3 Dec. Leave it off.
 - `trig_015hjzunUNx8j7n2X5nriazD`: one-off, 3 Dec 23:00 Cairo, publishes the metro-earphones reel on IG and YT.
 - The one-off fridge publish task already ran: it went up on 2 Dec at 23:00 on both Instagram and YouTube.
@@ -31,7 +31,7 @@ To move the daily run to a new session: create a new daily scheduled task there 
 ## Current state (2 Dec 2026)
 - **Published so far** (full table in the README log): the deleted-messages reel (28 Nov), strong friend (29 Nov), car in the rain (30 Nov), balcony windows (1 Dec). All four old reels are on YouTube as Shorts.
 - **Best performer:** "كام مرة كتبت رسالة… ومسحتها؟", with about 1.2K views on YouTube. On Instagram, reels reach 115-190 accounts, average watch time is 4.6-7s, and nobody has commented yet. There are about 378 followers.
-- **Experiment running:** SHORT reels of 7-8 seconds (see "Experiment" in the README). The first one is the fridge reel (2 Dec). Compare the results after about 5 short reels.
+- **Format (from 7 Dec):** alternate [SHORT] 8-10s and [STORY] 12-15s by day (see "Experiment" in the README). The short-only test ran 2-6 Dec.
 - **Owner preferences:**
   - No more bedroom scenes. Rotate settings and don't repeat the previous reel's setting.
   - Every reel needs constant motion and loud audio (about -14 LUFS).

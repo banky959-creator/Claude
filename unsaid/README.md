@@ -44,7 +44,7 @@ ffmpeg -i video_music.mp4 -i voiceover.mp3 -filter_complex "[1:a]aresample=44100
 - Reels published through the API go to everyone, followers included. The API can't post trial reels or share a trial reel to followers, so the owner does those in the app.
 - YouTube Shorts go to channel `UCLF44Avgk1MKiC7NZAitMlQ` ("The Unsaid", @theunsaideg).
   To post one, stage the file with `upload_local_file` in the Composio workbench and upload it with `YOUTUBE_MULTIPART_UPLOAD_VIDEO` (not `YOUTUBE_UPLOAD_VIDEO`, whose uploads fail with "Can't process file"), title ending in `#shorts`, category 22. **Since 6 Dec (owner's call): upload it as `public` straight away when the owner approves**, so the Short goes live on YouTube hours before the 23:00 Instagram post. This avoids the evening quota running out before the 23:00 flip, which happened 3 nights in a row.
-- The owner approves every reel before it goes up.
+- Since 6 Dec the owner handed the channel over ("كمل كأن الشانل دي بتاعتك"): publish without waiting for approval, then report. Go back to approvals if the owner asks.
 - The YouTube API has a daily quota and each upload uses a lot of it, which resets around 10:00 Cairo. Upload at most one or two videos a day.
 - Post at 23:00 Cairo time (21:00 UTC). If the owner approves after 23:00 has already passed, publish right away (owner's call, 5 Dec); don't hold it for the next night.
 
@@ -61,6 +61,9 @@ Rules for the test:
 Baseline for regular reels (Instagram reach / avg watch): 187/6.7s, 118/4.8s, 164/6.4s, 138/4.6s.
 Compare the [SHORT] reels against that baseline after about 5 of them. The owner may add a trending sound in the app after posting.
 
+**Result after 5 shorts (6 Dec):** completion improved (50-60% of the reel vs 25-30%), but Instagram reach did not (average about 137 vs 152), and there were zero comments, shares or saves on all five. YouTube is about the same.
+**Decision from 7 Dec: alternate by day.** [SHORT] is 8-10s with one line. [STORY] is 12-15s with a tiny story and a turn, in the style of the typed-then-deleted message reel. Seed comments by having the page post the end-card question as the first comment after each post.
+
 ## Log
 | Date | Folder | Hook | Status |
 |---|---|---|---|
@@ -72,7 +75,7 @@ Compare the [SHORT] reels against that baseline after about 5 of them. The owner
 | 2026-12-03 | [SHORT] posts/2026-12-03-metro-earphones (setting: metro window at night, 8s) | حاطط السماعات… ومفيش حاجة شغالة؟ | IG published 2026-12-03 23:00 Cairo: https://www.instagram.com/reel/DgesfjEuXSz/ · YT Short https://youtube.com/shorts/VylU_XayJ0I (public by 4 Dec 10:20 Cairo; the 23:00 flip hit quotaExceeded) |
 | 2026-12-04 | [SHORT] posts/2026-12-04-long-way-home (setting: street walk under streetlights, 8s) | بتاخد الطريق الطويل للبيت… وإنت عارف الأقصر؟ | IG published 2026-12-05 01:06 Cairo (approved late, after the 23:00 slot): https://www.instagram.com/reel/Dgi2II3hIeK/ · YT Short https://youtube.com/shorts/yQf2k-toWQc (public by 5 Dec 10:20 Cairo; the first flip hit quotaExceeded) |
 | 2026-12-05 | [SHORT] posts/2026-12-05-office-late (setting: office desk after hours, 8s) | آخر واحد في المكتب… ومش عشان الشغل؟ | IG published 2026-12-05 23:00 Cairo: https://www.instagram.com/reel/DgkmJ-KA-59/ · YT Short https://youtube.com/shorts/-JLCq9a0HfM (public by 6 Dec 10:20 Cairo; the 23:00 flip hit quotaExceeded) |
-| 2026-12-06 | [SHORT] posts/2026-12-06-cafe-absent (setting: café table at the end of the night, 8s) | بتضحك معاهم… وإنت مش هنا خالص؟ | awaiting owner approval |
+| 2026-12-06 | [SHORT] posts/2026-12-06-cafe-absent (setting: café table at the end of the night, 8s) | بتضحك معاهم… وإنت مش هنا خالص؟ | YT Short https://youtube.com/shorts/Ep8EcAo4Jf8 (public 6 Dec 20:14) · IG container 17968183911078740 scheduled for 23:00 Cairo |
 
 ### Old Instagram reels reposted as YouTube Shorts
 The first uploads, made with YOUTUBE_UPLOAD_VIDEO on 28 Nov, all failed on YouTube's side ("Upload failed: Can't process file"). They were re-uploaded on 29 Nov with YOUTUBE_MULTIPART_UPLOAD_VIDEO and processed fine.
