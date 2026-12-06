@@ -43,7 +43,7 @@ ffmpeg -i video_music.mp4 -i voiceover.mp3 -filter_complex "[1:a]aresample=44100
 - Publishing goes through the Composio Instagram tools: `INSTAGRAM_POST_IG_USER_MEDIA` (with `share_to_feed: true`), then `INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH`.
 - Reels published through the API go to everyone, followers included. The API can't post trial reels or share a trial reel to followers, so the owner does those in the app.
 - YouTube Shorts go to channel `UCLF44Avgk1MKiC7NZAitMlQ` ("The Unsaid", @theunsaideg).
-  To post one, stage the file with `upload_local_file` in the Composio workbench, upload it with `YOUTUBE_MULTIPART_UPLOAD_VIDEO` as private (not `YOUTUBE_UPLOAD_VIDEO`, whose uploads fail with "Can't process file"). Poll `videos?part=status` until it reads processed (title ending in `#shorts`, category 22), then switch it to public at posting time with `YOUTUBE_UPDATE_VIDEO`.
+  To post one, stage the file with `upload_local_file` in the Composio workbench and upload it with `YOUTUBE_MULTIPART_UPLOAD_VIDEO` (not `YOUTUBE_UPLOAD_VIDEO`, whose uploads fail with "Can't process file"), title ending in `#shorts`, category 22. **Since 6 Dec (owner's call): upload it as `public` straight away when the owner approves**, so the Short goes live on YouTube hours before the 23:00 Instagram post. This avoids the evening quota running out before the 23:00 flip, which happened 3 nights in a row.
 - The owner approves every reel before it goes up.
 - The YouTube API has a daily quota and each upload uses a lot of it, which resets around 10:00 Cairo. Upload at most one or two videos a day.
 - Post at 23:00 Cairo time (21:00 UTC). If the owner approves after 23:00 has already passed, publish right away (owner's call, 5 Dec); don't hold it for the next night.
