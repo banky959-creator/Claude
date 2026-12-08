@@ -77,6 +77,7 @@ Compare the [SHORT] reels against that baseline after about 5 of them. The owner
 | 2026-12-05 | [SHORT] posts/2026-12-05-office-late (setting: office desk after hours, 8s) | آخر واحد في المكتب… ومش عشان الشغل؟ | IG published 2026-12-05 23:00 Cairo: https://www.instagram.com/reel/DgkmJ-KA-59/ · YT Short https://youtube.com/shorts/-JLCq9a0HfM (public by 6 Dec 10:20 Cairo; the 23:00 flip hit quotaExceeded) |
 | 2026-12-06 | [SHORT] posts/2026-12-06-cafe-absent (setting: café table at the end of the night, 8s) | بتضحك معاهم… وإنت مش هنا خالص؟ | YT Short https://youtube.com/shorts/Ep8EcAo4Jf8 (public 6 Dec 20:14) · IG published 6 Dec 23:00 Cairo: https://www.instagram.com/reel/DgneVQPxpL0/ (seed comment posted by the page) |
 | 2026-12-07 | [STORY] posts/2026-12-07-rooftop-tamam (setting: rooftop at night, laundry lines, a far rooftop for the reveal, 14s) | بتقول «تمام»… وإنت مش تمام؟ | YT Short https://youtube.com/shorts/J_b87VfhGmM (public 7 Dec 12:48) · IG published 7 Dec 23:00 Cairo: https://www.instagram.com/reel/DgpQGnFTpsa/ (seed comment posted by the page) |
+| 2026-12-08 | [SHORT] posts/2026-12-08-nile-replay (setting: Nile bridge at night, feluccas, 9s) | لسه بتعيد كلام النهارده في دماغك؟ | publishing |
 
 ### Old Instagram reels reposted as YouTube Shorts
 The first uploads, made with YOUTUBE_UPLOAD_VIDEO on 28 Nov, all failed on YouTube's side ("Upload failed: Can't process file"). They were re-uploaded on 29 Nov with YOUTUBE_MULTIPART_UPLOAD_VIDEO and processed fine.
