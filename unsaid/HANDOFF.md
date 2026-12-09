@@ -38,5 +38,5 @@ To move the daily run to a new session: create a new daily scheduled task there 
   - Use the phone/chat-bubble UI; it performs best.
   - YouTube: upload the Short as public at approval time (no 23:00 flip).
   - If approval comes after 23:00 Cairo, publish immediately instead of waiting for the next night.
-  - The owner wants to be reminded to share trial reels and to add trending sounds in the app.
+  - Do not tell the owner to add a trending sound after posting: Instagram does not allow it on a published Reel (checked 9 Dec). The owner chose to keep API publishing with our own music.
 - **Comments:** reply warmly. Never reply to comments about self-harm or suicide; flag them to the owner right away.

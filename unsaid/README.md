@@ -59,7 +59,7 @@ Rules for the test:
 - The voiceover is optional, one sentence at most.
 - The end card is about 1.5s, with an easy comment prompt (one word or an emoji).
 Baseline for regular reels (Instagram reach / avg watch): 187/6.7s, 118/4.8s, 164/6.4s, 138/4.6s.
-Compare the [SHORT] reels against that baseline after about 5 of them. The owner may add a trending sound in the app after posting.
+Compare the [SHORT] reels against that baseline after about 5 of them. Note (9 Dec): Instagram does not let you add or swap audio on a published Reel, so a trending sound can only go in before posting. The owner chose to keep API publishing as is.
 
 **Result after 5 shorts (6 Dec):** completion improved (50-60% of the reel vs 25-30%), but Instagram reach did not (average about 137 vs 152), and there were zero comments, shares or saves on all five. YouTube is about the same.
 **Decision from 7 Dec: alternate by day.** [SHORT] is 8-10s with one line. [STORY] is 12-15s with a tiny story and a turn, in the style of the typed-then-deleted message reel. Seed comments by having the page post the end-card question as the first comment after each post.
