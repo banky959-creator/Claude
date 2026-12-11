@@ -1,9 +1,9 @@
 {
-  "name": "copper-hour-reel",
+  "name": "cooperwear-essentials-reel",
   "private": true,
   "scripts": {
     "studio": "remotion studio",
-    "render": "remotion render CopperHour out/copper-hour.mp4"
+    "render": "remotion render Essentials out/cooperwear-essentials.mp4"
   },
   "dependencies": {
     "@remotion/cli": "4.0.549",
