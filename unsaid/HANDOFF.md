@@ -40,3 +40,17 @@ To move the daily run to a new session: create a new daily scheduled task there 
   - If approval comes after 23:00 Cairo, publish immediately instead of waiting for the next night.
   - Do not tell the owner to add a trending sound after posting: Instagram does not allow it on a published Reel (checked 9 Dec). The owner chose to keep API publishing with our own music.
 - **Comments:** reply warmly. Never reply to comments about self-harm or suicide; flag them to the owner right away.
+
+## Format v2 (from 12 Dec 2026) — learned from a reference reel the owner sent
+
+Reference: creatorberry.ai "Dopamine Addiction Loop" reel (68s, 1080x1920, -14.6 LUFS). What it does that we don't:
+
+1. **Voice never stops.** VO runs wall to wall. Ours had 3-5s silent stretches. Write the VO to cover the whole reel (end card included), roughly 2.5 words per second.
+2. **Word-by-word captions.** Only 2-4 words on screen; each word appears as it is spoken and the key word gets a yellow (#F5B942) box with dark text. Get word timings from the VO (ElevenLabs transcribe) and drive the caption from them, instead of full lines.
+3. **Story loop inside the reel:** stakes (who, what he loses, a clock) → a question the viewer wants answered → head fake (the viewer assumes A) → reveal B → rehook straight into the next beat. Every STORY reel needs at least one head fake. Example: we let them think he's sad because everyone else is happy; the reveal is that his own story is fake too.
+4. **A visual reset every 6-10s.** Each beat changes the background or setting (navy → sunset water → marble → casino green). We'll keep one place per reel, but switch the time of day, light or camera angle on each beat.
+5. **UI that builds up.** Cards and checklists fill in step by step, and there's a beat counter (1·2·3·4) in the corner. For us: chat, notification or story UI that keeps adding elements, plus a small progress row in STORY reels.
+6. **Seamless loop.** The last frame goes back to the first frame (cards scatter again). No static end card. The CTA goes in the voice and caption over the final beat, and the last frame matches frame 0.
+7. **CTA with a reward.** "Comment LOOP and I'll send you…". For us: «اكتب "أنا" وهرد عليك برسالة» or similar, and we actually reply to everyone.
+
+Length: STORY reels go to 20-30s with 2 loops; SHORT stays 9-12s but also gets continuous VO, word captions and a loop ending.
