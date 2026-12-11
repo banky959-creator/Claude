@@ -1,10 +1,11 @@
-# [STORY] Reel: "بتقلّب في الستوريز… وكله مبسوط إلا إنت؟" (setting: metro car at night) — 1080x1920, 30fps, 14s
+# [STORY v2] Reel: "بتقلّب في الستوريز… وكله مبسوط إلا إنت؟" (setting: metro car at night) — 1080x1920, 30fps, 21.8s
+# v2 format: wall-to-wall VO, word-by-word captions, head fake (the neighbour IS Ahmad from the beach story), seamless loop
 import math, subprocess, sys, wave
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 OUT, FONT = sys.argv[1], sys.argv[2]
-W, H, FPS, DUR = 1080, 1920, 30, 14.0
+W, H, FPS, DUR = 1080, 1920, 30, 21.8
 N = int(DUR * FPS)
 WHITE, YELLOW, MUTED, RED = (240, 240, 245), (245, 185, 66), (150, 160, 190), (235, 70, 70)
 BG1, BG2 = (9, 13, 32), (24, 32, 66)
@@ -100,7 +101,8 @@ def tint_yellow(im):
 
 
 # ---------- world: metro car at night, window with city lights streaking past ----------
-END_T = 12.0
+END_T = 21.8
+T_NB = 14.15   # 'بص جنبك' -> neighbour revealed
 WX0, WY0, WX1, WY1 = 70, 520, 1010, 1130      # window
 rng2 = np.random.default_rng(21)
 STREAKS = [(rng2.uniform(0, 3000), rng2.uniform(WY0 + 20, WY1 - 20), rng2.uniform(80, 340), rng2.uniform(2, 7),
@@ -201,11 +203,24 @@ def metro(tt):
         ex_, ey_ = x + side * 64, y + 10
         d.ellipse([ex_ - 13, ey_ - 13, ex_ + 13, ey_ + 13], fill=(245, 245, 250))
         d.line([(ex_, ey_ + 10), (ex_ + side * 12, y + 110), (x + side * 8, y + 170), (px, py + 62)], fill=(230, 230, 240), width=4, joint="curve")
-    if tt > 9.1:   # the neighbour is on his phone too
+    nb = clamp((tt - T_NB) / .4) * (1 - clamp((tt - 20.6) / .6))
+    if nb > 0:   # the neighbour is on his phone too
         nx, ny = 170 + sw * .8 + 60, 1010
-        g2 = PHONE_GLOW.copy(); g2 = g2.resize((g2.width // 2, g2.height // 2)); g2.putalpha(g2.getchannel("A").point(lambda v: int(v * clamp((tt - 9.4) / .4))))
+        g2 = PHONE_GLOW.copy(); g2 = g2.resize((g2.width // 2, g2.height // 2)); g2.putalpha(g2.getchannel("A").point(lambda v: int(v * nb)))
         img.alpha_composite(g2, (int(nx - g2.width / 2), int(ny - g2.height / 2))); d = ImageDraw.Draw(img)
         d.rounded_rectangle([nx - 16, ny - 26, nx + 16, ny + 26], 6, fill=(215, 232, 255), outline=(150, 158, 185), width=3)
+        kc = clamp((tt - T_NB - .5) / .35) * (1 - clamp((tt - 17.4) / .4))
+        if kc > 0:
+            card = Image.new("RGBA", (250, 330), (0, 0, 0, 0)); cd = ImageDraw.Draw(card)
+            scr = Image.new("RGBA", (230, 310), (0, 0, 0, 255)); story_content(scr, "beach", tt, 0, 0, 230, 310)
+            m = Image.new("L", (230, 310), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, 229, 309], 24, fill=255)
+            cd.rounded_rectangle([0, 0, 249, 329], 30, fill=(10, 12, 22), outline=(200, 210, 240), width=4)
+            card.paste(scr, (10, 10), m); cd = ImageDraw.Draw(card)
+            cd.ellipse([196, 24, 230, 58], fill=(70, 86, 160), outline=WHITE, width=3)
+            T(cd, (188, 26), "أحمد", F_SMALL, WHITE, anchor="ra")
+            paste_scaled(img, card, nx + 210, ny - 250, .6 + .4 * back(kc), kc)
+            d = ImageDraw.Draw(img)
+            d.line([nx + 20, ny - 30, nx + 110, ny - 110], fill=(200, 210, 240, int(160 * kc)), width=4)
     return img
 
 def moon_icon(size=120):
@@ -219,8 +234,8 @@ _sc[:, :, 3] = (235 * np.clip(1.15 - np.linspace(0, 1, 560), 0, 1) ** 1.4).astyp
 SCRIM = Image.fromarray(_sc, "RGBA")
 
 # ---------- phone: scrolling through everyone's happy stories ----------
-STORIES = [("أحمد", "beach", 2.9), ("منى", "cake", 4.1), ("كريم", "gym", 5.3), ("قصتك", "mine", 6.5)]
-STORY_END = 8.6
+STORIES = [("أحمد", "beach", 4.2), ("منى", "cake", 5.56), ("كريم", "gym", 6.76), ("قصتك", "mine", 8.0)]
+STORY_END = 12.6
 F_ST = font(64, b"Black"); F_ST2 = font(44, b"Bold")
 PX, PY, PW, PH = 150, 520, 780, 1260
 def story_content(img, kind, tt, x0, y0, w, h):
@@ -306,37 +321,100 @@ def story_screen(tt):
     return img
 
 PHONE_SPOT = (610, 1150 + 66 + 220)
+VD = 0.2   # VO starts 200ms in (mix delay)
+# (word, start, end) from ElevenLabs alignment; groups of 2-4 words; '*' = key word in a yellow box
+WORDS = [("بتقلّب",.08),("في",.6),("الستوريز…",.72),("وكله",2.0),("مبسوط",2.4),("إلا",2.88),("*إنت؟",3.08),
+         ("*أحمد",4.0),("في",4.36),("الساحل.",4.48),("*منى",5.36),("بتحتفل.",5.6),("*كريم",6.56),("في",6.84),("الجيم.",6.96),
+         ("*وإنت؟",7.8),("منزّل",8.68),("ستوري",9.04),("*«يوم حلو»…",9.6),("وإنت",10.68),("*مش مبسوط",10.96),("خالص.",11.44),
+         ("فاكر",12.48),("إنك",12.72),("*لوحدك؟",12.96),("بص",13.92),("*جنبك.",14.16),("يمكن",14.96),("كلهم…",15.36),
+         ("*زيك",16.2),("بالظبط.",16.48),("لو",17.44),("إنت",17.56),("كمان",17.84),("بتعمل",18.04),("كده،",18.44),
+         ("اكتب",19.0),("*«أنا»…",19.4),("وهرد",20.053),("عليك.",20.52)]
+GROUPS = [(0,3),(3,7),(7,10),(10,12),(12,15),(15,18),(18,19),(19,22),(22,25),(25,27),(27,29),(29,31),(31,34),(34,36),(36,38),(38,40)]
+GROUP_END = 21.25
+F_W = font(92, b"Black")
+WCACHE = {}
+def word_layer(w, state):
+    k = (w, state)
+    if k not in WCACHE:
+        key = w.startswith("*"); s = w.lstrip("*")
+        if key and state == 1:
+            L = text_layer(s, F_W, (18, 20, 36, 255), False)
+            box = Image.new("RGBA", (L.width + 44, L.height + 14), (0, 0, 0, 0))
+            ImageDraw.Draw(box).rounded_rectangle([0, 0, box.width - 1, box.height - 1], 22, fill=YELLOW + (255,))
+            box.alpha_composite(L, (22, 7)); L = box
+        else:
+            L = text_layer(s, F_W, WHITE + (255,))
+        WCACHE[k] = L
+    return WCACHE[k]
+def words_caption(img, tt, y=270):
+    for gi, (a, b) in enumerate(GROUPS):
+        g0 = WORDS[a][1] + VD
+        g1 = (WORDS[GROUPS[gi + 1][0]][1] + VD) if gi + 1 < len(GROUPS) else GROUP_END
+        if not (g0 - .05 <= tt < g1): continue
+        ws = WORDS[a:b]
+        layers = [word_layer(w, 1) for w, _ in ws]
+        gap = 24; tot = sum(L.width for L in layers) + gap * (len(layers) - 1)
+        sc = min(1.0, 980 / tot)
+        x = W / 2 + tot * sc / 2      # RTL: first word on the right
+        fade = 1 - clamp((tt - (g1 - .08)) / .08) if gi + 1 == len(GROUPS) else 1
+        for (w, ws_t), L in zip(ws, layers):
+            cx = x - L.width * sc / 2
+            ts = ws_t + VD
+            if tt >= ts:
+                k = (tt - ts) / .18
+                paste_scaled(img, L, cx, y, sc * (back(k) if k < 1 else 1), clamp(k * 4) * fade)
+            else:
+                paste_scaled(img, word_layer(w, 0), cx, y, sc, .22 * fade)
+            x -= L.width * sc + gap * sc
+        return
+
+F_BEAT = font(34, b"Bold")
+def beat_dots(img, tt):
+    beat = 0 if (tt < 4.2 or tt > 21.3) else 1 if tt < 12.6 else 2 if tt < 17.6 else 3
+    d = ImageDraw.Draw(img)
+    for j in range(4):
+        cx, cy = 1000 - j * 58, 120
+        on = j <= beat
+        d.ellipse([cx - 22, cy - 22, cx + 22, cy + 22], fill=(YELLOW + (255,)) if on else (40, 46, 78, 255), outline=(90, 100, 150, 255), width=2)
+        T(d, (cx, cy + 1), "١٢٣٤"[j], F_BEAT, (18, 20, 36) if on else MUTED, anchor="mm")
+
+def tunnel(img, tt, t0, dur=1.0):
+    k = (tt - t0) / dur
+    if 0 < k < 1:
+        ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); od = ImageDraw.Draw(ov)
+        x = lerp(W + 400, -600, k)
+        od.polygon([(x, 0), (x + 380, 0), (x + 80, H), (x - 300, H)], fill=(255, 190, 110, 55))
+        img.alpha_composite(ov.filter(ImageFilter.GaussianBlur(40)))
+
+NB_SPOT = (330, 900)
 def frame(i):
     tt = i / FPS
-    if tt < 2.4:
-        img = cam(metro(tt), 1.0 + .05 * tt, W / 2, H / 2 + 80).convert("RGBA"); img.alpha_composite(SCRIM)
-        caption(img, tt, -1, "بتقلّب في الستوريز…", "وكله مبسوط إلا إنت؟", y=270, t2=-1)
-    elif tt < 2.9:
-        k = ease((tt - 2.4) / .5)
-        a = cam(metro(tt), lerp(1.12, 3.4, k), lerp(W / 2, PHONE_SPOT[0], k), lerp(H / 2 + 80, PHONE_SPOT[1], k), blur=8 * k)
-        b = cam(story_screen(max(tt, 2.9)), lerp(1.8, 1.0, k), W / 2, H / 2 + 100, blur=8 * (1 - k))
-        img = Image.blend(a, b, k).convert("RGBA"); img.alpha_composite(SCRIM)
-        caption(img, tt, -1, "بتقلّب في الستوريز…", "وكله مبسوط إلا إنت؟", y=270, t2=-1, t_out=2.45)
+    if tt < 3.75:
+        img = cam(metro(tt), 1.0 + .03 * tt, W / 2, H / 2 + 80).convert("RGBA")
+    elif tt < 4.2:
+        k = ease((tt - 3.75) / .45)
+        a = cam(metro(tt), lerp(1.11, 3.4, k), lerp(W / 2, PHONE_SPOT[0], k), lerp(H / 2 + 80, PHONE_SPOT[1], k), blur=8 * k)
+        b = cam(story_screen(max(tt, 4.2)), lerp(1.8, 1.0, k), W / 2, H / 2 + 100, blur=8 * (1 - k))
+        img = Image.blend(a, b, k).convert("RGBA")
     elif tt < STORY_END:
-        img = cam(story_screen(tt), 1.0 + .01 * (tt - 2.9), W / 2, H / 2 + 100).convert("RGBA"); img.alpha_composite(SCRIM)
-        caption(img, tt, 3.0, "", "الكل مبسوط…", y=270, t2=3.0, t_out=6.35)
-        caption(img, tt, 6.6, "وإنت كمان منزّل ستوري مبسوط…", "وإنت مش مبسوط.", y=270, t2=7.5, t_out=8.5)
-    elif tt < 9.1:
+        img = cam(story_screen(tt), 1.0 + .01 * (tt - 4.2), W / 2, H / 2 + 100).convert("RGBA")
+    elif tt < 13.1:
         k = ease((tt - STORY_END) / .5)
-        a = cam(story_screen(tt), lerp(1.06, 1.8, k), W / 2, H / 2 + 100, blur=8 * k)
+        a = cam(story_screen(tt), lerp(1.08, 1.8, k), W / 2, H / 2 + 100, blur=8 * k)
         b = cam(metro(tt), lerp(3.4, 1.15, k), lerp(PHONE_SPOT[0], W / 2, k), lerp(PHONE_SPOT[1], H / 2 + 80, k), blur=8 * (1 - k))
         img = Image.blend(a, b, k).convert("RGBA")
-    elif tt < END_T:
-        img = cam(metro(tt), 1.15 + .05 * (tt - 9.1), W / 2, H / 2 + 80).convert("RGBA"); img.alpha_composite(SCRIM)
-        caption(img, tt, 9.25, "يمكن كلهم…", "زيك بالظبط.", y=270, t2=10.95, t_out=11.8)
     else:
-        k = ease((tt - END_T) / .35)
-        img = BASE.copy(); d = ImageDraw.Draw(img); stars(d, tt)
-        yl = YEL_GLOW.copy(); yl.putalpha(yl.getchannel("A").point(lambda v: int(v * (.6 + .3 * math.sin(tt * 3)))))
-        img.alpha_composite(yl, (W // 2 - yl.width // 2, 1150 - yl.height // 2))
-        paste_scaled(img, MOON, W / 2, 1150 + 12 * math.sin(tt * 3), back((tt - END_T) / .4) * 1.3, k)
-        caption(img, tt, END_T, "إنت كمان بتعمل كده؟", "اكتب «أنا» في الكومنتات.", y=700, t2=END_T + .2)
-        paste_scaled(img, text_layer("the.unsaid.eg@", F_HANDLE, MUTED + (255,), False), W / 2, 1420, 1, ease((tt - END_T - .4) / .3))
+        # wide -> push to the neighbour on 'بص' -> hold (tunnel light sweep) -> back to the exact opening frame for the loop
+        kin = ease((tt - 14.05) / .55); kout = ease((tt - 17.5) / 1.2)
+        k = kin * (1 - kout)
+        z = lerp(lerp(1.15, 1.0, kout), 1.75 + .03 * (tt - 14.6), k)
+        cx = lerp(W / 2, NB_SPOT[0], k); cy = lerp(H / 2 + 80, NB_SPOT[1], k)
+        if tt > 18.7: z = lerp(1.0, 1.0, 1)   # settle on frame-0 framing
+        img = cam(metro(tt), z, cx, cy).convert("RGBA")
+        tunnel(img, tt, 15.4, 1.1); tunnel(img, tt, 19.2, 1.1)
+    img.alpha_composite(SCRIM)
+    beat_dots(img, tt)
+    words_caption(img, tt)
     return img.convert("RGB")
 
 def stars(d, tt, a=1.0):
@@ -418,12 +496,11 @@ def pop(tp, g=.22):
     tq = np.arange(int(.12 * SR)) / SR; add(np.sin(2 * np.pi * (600 + 900 * tq / .12) * tq) * np.exp(-tq * 30), tp, g)
 for _, _, t0 in STORIES[1:]:
     tq = np.arange(int(.05 * SR)) / SR; add(np.sin(2 * np.pi * 1800 * tq) * np.exp(-tq * 80), t0, .12)   # tap to next story
-for tp in (3.0, 6.6, 7.5, 9.25, 10.95): pop(tp, .16)
-for tp in (END_T, END_T + .2): pop(tp, .25)
-add(WH, END_T - .15, .8)
-for j, m in enumerate([84, 88, 91, 96]): add(piano(m, 1.6, .12), END_T + j * .07)
-
-mix *= np.minimum(1, (DUR - ta) / 1.2)
+for w, ts in WORDS:
+    if w.startswith("*"): pop(ts + VD, .13)
+for tw in (3.7, 12.55, 14.0, 17.5): add(WH, tw, .55)
+for j, m in enumerate([84, 88, 91, 96]): add(piano(m, 1.6, .10), 14.6 + j * .07)   # reveal sparkle
+mix *= np.minimum(1, (DUR - ta) / .35) * np.minimum(1, ta / .05)
 mix /= np.max(np.abs(mix)) + 1e-9
 with wave.open(OUT + ".wav", "wb") as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * .9 * 32767).astype(np.int16).tobytes())
