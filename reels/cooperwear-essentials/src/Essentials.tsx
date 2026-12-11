@@ -17,12 +17,12 @@ const rise = (f: number, a: number, b: number) => interpolate(f, [a, b], [0, 1],
 
 type Move = { from: number; to: number; x: [number, number]; y: [number, number] };
 type Copy = { head: string; sub?: string; pos: "top" | "bottom" };
-type Shot = { src: string; dur: number; move: Move; grade?: string; copy?: Copy };
+type Shot = { src: string; dur: number; move: Move; grade?: string; copy?: Copy; origin?: string };
 
 const NEUTRAL = "contrast(1.05) saturate(0.88)";
 const SHOTS: Shot[] = [
-  { src: "01-fabric.jpg", dur: 100, grade: "contrast(1.08) saturate(0.35) brightness(0.92)",
-    move: { from: 1.18, to: 1.06, x: [0, 0], y: [-20, 10] } },
+  { src: "00-real-detail.jpg", dur: 100, grade: "contrast(1.04) saturate(0.6) brightness(1.1)", origin: "70% 40%",
+    move: { from: 1.55, to: 1.22, x: [0, 0], y: [0, 0] } },
   { src: "02-lobby.jpg", dur: 84, move: { from: 1.05, to: 1.14, x: [0, -14], y: [0, -10] },
     copy: { head: "NOT JUST\nWHAT YOU WEAR.", pos: "bottom" } },
   { src: "03-rooftop.jpg", dur: 84, move: { from: 1.14, to: 1.04, x: [10, -6], y: [0, 0] },
@@ -51,7 +51,7 @@ const Photo: React.FC<{ shot: Shot; first: boolean }> = ({ shot, first }) => {
       <Img src={staticFile(`shots/${shot.src}`)} style={{
         width: "100%", height: "100%", objectFit: "cover",
         transform: `translate(${interpolate(p, [0, 1], move.x)}px, ${interpolate(p, [0, 1], move.y)}px) scale(${interpolate(p, [0, 1], [move.from, move.to])})`,
-        filter: shot.grade ?? NEUTRAL,
+        filter: shot.grade ?? NEUTRAL, transformOrigin: shot.origin ?? "50% 50%",
       }} />
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 90% 72% at 50% 48%, transparent 58%, rgba(13,12,11,0.5) 100%)" }} />
       {shot.copy && <CopyBlock copy={shot.copy} dur={shot.dur} />}
@@ -100,18 +100,18 @@ const CopyBlock: React.FC<{ copy: Copy; dur: number }> = ({ copy, dur }) => {
 
 const Opening: React.FC = () => {
   const f = useCurrentFrame();
-  const a = rise(f, 6, 30), b = rise(f, 18, 44), c = rise(f, 30, 56);
+  const a = rise(f, 10, 34), b = rise(f, 20, 46), c = rise(f, 32, 58);
   const out = interpolate(f, [74, 92], [1, 0], clamp);
   return (
-    <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", opacity: out }}>
-      <AbsoluteFill style={{ background: "radial-gradient(ellipse 80% 34% at 50% 50%, rgba(13,12,11,0.75), rgba(13,12,11,0.3) 62%, transparent)", opacity: a }} />
-      <div style={{ position: "relative", textAlign: "center" }}>
-        <Img src={staticFile("brand/cw-bone.png")} style={{ width: 150, opacity: a, marginBottom: 54 }} />
-        <div style={{ fontFamily: grotesk, fontWeight: 500, fontSize: 26, letterSpacing: 12, marginRight: -12, color: C.bone, opacity: b }}>
+    <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "flex-start", padding: "0 84px 300px", opacity: out }}>
+      <AbsoluteFill style={{ background: "linear-gradient(0deg, rgba(237,230,220,0.92) 0%, rgba(237,230,220,0.6) 30%, rgba(237,230,220,0) 52%)", opacity: a }} />
+      <div style={{ position: "relative" }}>
+        <div style={{ width: 64 * a, height: 5, background: C.oxblood, marginBottom: 30 }} />
+        <div style={{ fontFamily: grotesk, fontWeight: 500, fontSize: 26, letterSpacing: 12, color: C.ink, opacity: b }}>
           EVERYDAY ESSENTIALS.
         </div>
         <div style={{
-          fontFamily: bodoniIt, fontSize: 150, color: C.bone, opacity: c, lineHeight: 1.1, marginTop: 10,
+          fontFamily: bodoniIt, fontSize: 150, color: C.ink, opacity: c, lineHeight: 1.05, marginTop: 8,
           transform: `translateY(${(1 - c) * 20}px)`,
         }}>Elevated.</div>
       </div>
