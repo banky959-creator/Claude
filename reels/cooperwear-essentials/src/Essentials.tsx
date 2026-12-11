@@ -23,7 +23,7 @@ const NEUTRAL = "contrast(1.05) saturate(0.88)";
 const SHOTS: Shot[] = [
   { src: "00-real-detail.jpg", dur: 100, grade: "contrast(1.04) saturate(0.6) brightness(1.1)", origin: "70% 40%",
     move: { from: 1.55, to: 1.22, x: [0, 0], y: [0, 0] } },
-  { src: "02-lobby.jpg", dur: 84, move: { from: 1.05, to: 1.14, x: [0, -14], y: [0, -10] },
+  { src: "02-lobby.jpg", dur: 84, grade: "contrast(1.05) saturate(0.78)", move: { from: 1.05, to: 1.14, x: [0, -14], y: [0, -10] },
     copy: { head: "NOT JUST\nWHAT YOU WEAR.", pos: "bottom" } },
   { src: "03-rooftop.jpg", dur: 84, move: { from: 1.14, to: 1.04, x: [10, -6], y: [0, 0] },
     copy: { head: "IT'S HOW\nYOU OWN IT.", pos: "top" } },

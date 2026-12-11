@@ -7,9 +7,9 @@
   <meta name="description" content="كوبر وير — هوديز وكرونكس قطن تقيل بخامات مريحة وتصميمات ستريت وير.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&family=Schibsted+Grotesk:wght@500;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23c8743a'/><text x='32' y='44' font-size='30' text-anchor='middle' fill='%23111' font-family='Arial' font-weight='900'>CW</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230D0C0B'/><text x='32' y='43' font-size='28' text-anchor='middle' fill='%23EDE6DC' font-family='Georgia,serif'>CW</text></svg>">
 </head>
 <body>
 
@@ -18,14 +18,13 @@
   <header class="header" id="top">
     <div class="container header__inner">
       <a href="#top" class="logo" aria-label="كوبر وير">
-        <span class="logo__mark">CW</span>
-        <span class="logo__text">COPPER <b>WEAR</b></span>
+        <img class="logo__mark" src="assets/cw-bone.png" alt="CW">
+        <span class="logo__text">COOPER <b>WEAR</b></span>
       </a>
       <nav class="nav" id="nav">
         <a href="#shop">المتجر</a>
         <a href="#sizes">جدول المقاسات</a>
         <a href="#about">عن البراند</a>
-        <a href="#reviews">آراء العملاء</a>
         <a href="#contact">تواصل معنا</a>
       </nav>
       <div class="header__actions">
@@ -45,7 +44,7 @@
     <section class="hero">
       <div class="container hero__inner">
         <div class="hero__text">
-          <span class="eyebrow">كولكشن الشتا ٢٠٢٦ وصل</span>
+          <span class="eyebrow">DROP 01 — متاح دلوقتي</span>
           <h1>دفا <span class="shine">بستايلك</span><br>كل يوم</h1>
           <p>هوديز وكرونكس من <strong>كوبر وير</strong>: قطن تقيل من جوه فليس، قصّات أوفرسايز وريجولار، وألوان تمشي مع كل لبسك.</p>
           <div class="hero__cta">
@@ -54,17 +53,17 @@
           </div>
           <ul class="hero__stats">
             <li><b>٤٠٠</b><span>جرام قطن</span></li>
-            <li><b>٦</b><span>ألوان</span></li>
+            <li><b>٣</b><span>ألوان</span></li>
             <li><b>S–XXL</b><span>مقاسات</span></li>
           </ul>
         </div>
-        <div class="hero__art" id="heroArt" aria-hidden="true"></div>
+        <div class="hero__art" aria-hidden="true"><img class="hero__photo" src="assets/hoodie-white-detail.jpg" alt=""></div>
       </div>
       <div class="marquee" aria-hidden="true">
         <div class="marquee__track">
-          <span>HOODIES</span><span>✦</span><span>CREWNECKS</span><span>✦</span><span>COPPER WEAR</span><span>✦</span>
-          <span>HOODIES</span><span>✦</span><span>CREWNECKS</span><span>✦</span><span>COPPER WEAR</span><span>✦</span>
-          <span>HOODIES</span><span>✦</span><span>CREWNECKS</span><span>✦</span><span>COPPER WEAR</span><span>✦</span>
+          <span>HOODIES</span><span>✦</span><span>CREWNECKS</span><span>✦</span><span>COOPER WEAR</span><span>✦</span>
+          <span>HOODIES</span><span>✦</span><span>CREWNECKS</span><span>✦</span><span>COOPER WEAR</span><span>✦</span>
+          <span>HOODIES</span><span>✦</span><span>CREWNECKS</span><span>✦</span><span>COOPER WEAR</span><span>✦</span>
         </div>
       </div>
     </section>
@@ -123,7 +122,7 @@
     <section class="section about" id="about">
       <div class="container about__inner">
         <div class="about__media" aria-hidden="true">
-          <div class="about__stack" id="aboutArt"></div>
+          <div class="about__stack"><img class="about__photo" src="assets/crewneck-flatlay.jpg" alt="كرونك كوبر وير بالألوان التلاتة"></div>
           <div class="about__badge"><span>١٠٠٪</span><b>صناعة مصرية</b></div>
         </div>
         <div class="about__text">
@@ -140,20 +139,6 @@
       </div>
     </section>
 
-    <!-- Reviews -->
-    <section class="section" id="reviews">
-      <div class="container">
-        <div class="section__head">
-          <span class="eyebrow">آراء العملاء</span>
-          <h2>اللي جربوا بيقولوا إيه</h2>
-        </div>
-        <div class="reviews__grid">
-          <blockquote class="review"><div class="stars">★★★★★</div><p>"الهودي تقيل جدًا ودافي، والمقاس مظبوط زي الجدول بالظبط."</p><cite>— يوسف ح.</cite></blockquote>
-          <blockquote class="review"><div class="stars">★★★★★</div><p>"الكرونك البيج تحفة، ولونه فضل زي ما هو بعد كذا غسلة."</p><cite>— نور أ.</cite></blockquote>
-          <blockquote class="review"><div class="stars">★★★★☆</div><p>"التوصيل كان سريع والتغليف شيك. أكيد هطلب لون تاني."</p><cite>— كريم س.</cite></blockquote>
-        </div>
-      </div>
-    </section>
 
     <!-- CTA -->
     <section class="cta">
@@ -178,8 +163,8 @@
           <p>بنعمل طلبات بالجملة وطباعة لوجو للشركات والفرق والجامعات.</p>
           <ul class="contact__list">
             <li><b>واتساب:</b> <a href="tel:+201000000000" dir="ltr">+20 100 000 0000</a></li>
-            <li><b>البريد:</b> <a href="mailto:hello@copperwear.example">hello@copperwear.example</a></li>
-            <li><b>إنستجرام:</b> <a href="#" dir="ltr">@copperwear</a></li>
+            <li><b>البريد:</b> <a href="mailto:hello@cooperwear.example">hello@cooperwear.example</a></li>
+            <li><b>إنستجرام:</b> <a href="https://www.instagram.com/cooperwear.eg" target="_blank" rel="noopener" dir="ltr">@cooperwear.eg</a></li>
             <li><b>المواعيد:</b> يوميًا من ١٢ ظ إلى ١٢ م</li>
           </ul>
         </div>
@@ -196,12 +181,12 @@
   <footer class="footer">
     <div class="container footer__inner">
       <a href="#top" class="logo">
-        <span class="logo__mark">CW</span>
-        <span class="logo__text">COPPER <b>WEAR</b></span>
+        <img class="logo__mark" src="assets/cw-bone.png" alt="CW">
+        <span class="logo__text">COOPER <b>WEAR</b></span>
       </a>
       <p>© <span id="year"></span> كوبر وير. جميع الحقوق محفوظة.</p>
       <div class="footer__social">
-        <a href="#" aria-label="إنستجرام">◎</a>
+        <a href="https://www.instagram.com/cooperwear.eg" target="_blank" rel="noopener" aria-label="إنستجرام">◎</a>
         <a href="#" aria-label="تيك توك">♪</a>
         <a href="#" aria-label="واتساب">✆</a>
       </div>

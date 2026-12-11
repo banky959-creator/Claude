@@ -7,13 +7,9 @@ const SIZES = ["S", "M", "L", "XL", "XXL"];
 
 // ===== الألوان =====
 const COLORS = {
-  black:  { name: "أسود",  hex: "#1e1e1f" },
-  gray:   { name: "رمادي", hex: "#8d8d90" },
-  beige:  { name: "بيج",   hex: "#d9c3a5" },
-  copper: { name: "نحاسي", hex: "#b8692f" },
-  olive:  { name: "زيتي",  hex: "#5d6340" },
-  navy:   { name: "كحلي",  hex: "#24304a" },
-  white:  { name: "أوف وايت", hex: "#ece6dc" },
+  black:    { name: "بلاك",     hex: "#151413" },
+  white:    { name: "آيس وايت", hex: "#ECEDEA" },
+  babyblue: { name: "بيبي بلو", hex: "#AFC6E0" },
 };
 
 // ===== رسومات اللبس (SVG) =====
@@ -25,7 +21,7 @@ function shade(hex, amt) {
 
 function garment(type, hex, logo = true) {
   const dark = shade(hex, -28), darker = shade(hex, -50), light = shade(hex, 22);
-  const ink = parseInt(hex.slice(1, 3), 16) > 150 ? "#2a2420" : "#e8a06a";
+  const ink = parseInt(hex.slice(1, 3), 16) > 150 ? shade(hex, -38) : shade(hex, 38);
   const body = `
     <path d="M58 52 L20 70 L4 150 q-2 8 6 10 l22 6 q8 2 10 -6 l10 -52 V206 q0 8 8 8 h88 q8 0 8 -8 V114 l10 52 q2 8 10 6 l22 -6 q8 -2 6 -10 L180 70 L142 52 Z" fill="${hex}"/>
     <path d="M52 112 V206 q0 8 8 8 h12 V100 z" fill="${dark}" opacity=".35"/>
@@ -40,19 +36,16 @@ function garment(type, hex, logo = true) {
     <circle cx="92" cy="102" r="3" fill="${light}"/><circle cx="108" cy="102" r="3" fill="${light}"/>
     <path d="M70 150 h60 l8 34 h-76 z" fill="${dark}" opacity=".55"/>`;
   const mark = logo
-    ? `<text x="100" y="${type === "hoodie" ? 136 : 118}" text-anchor="middle" font-family="Bebas Neue, Arial" font-size="${type === "hoodie" ? 16 : 22}" letter-spacing="2" fill="${ink}">COPPER WEAR</text>`
+    ? `<text x="0" y="0" transform="translate(${type === "hoodie" ? 122 : 124} ${type === "hoodie" ? 128 : 98})" text-anchor="middle" font-family="Bodoni Moda, Georgia, serif" font-size="${type === "hoodie" ? 13 : 14}" fill="${ink}">CW</text>`
     : "";
   return `<svg viewBox="0 0 200 220">${body}${type === "hoodie" ? hood : crewNeck}${mark}</svg>`;
 }
 
 // ===== المنتجات =====
 const PRODUCTS = [
-  { id: 1, name: "هودي إيسنشال", type: "hoodie", price: 950, old: 1150, colors: ["black", "gray", "copper", "navy"], tag: "خصم" },
-  { id: 2, name: "هودي أوفرسايز", type: "hoodie", price: 1100, colors: ["beige", "olive", "black"], tag: "الأكثر مبيعًا" },
-  { id: 3, name: "هودي زيب", type: "hoodie", price: 1200, colors: ["gray", "navy", "black"], tag: "جديد", zip: true },
-  { id: 4, name: "كرونك كلاسيك", type: "crew", price: 750, colors: ["white", "beige", "black", "copper"], tag: "" },
-  { id: 5, name: "كرونك أوفرسايز", type: "crew", price: 850, old: 990, colors: ["olive", "gray", "navy"], tag: "خصم" },
-  { id: 6, name: "كرونك بيسك", type: "crew", price: 650, colors: ["black", "white", "gray"], tag: "جديد", plain: true },
+  // الأسعار مؤقتة: عدّلها بأسعارك الحقيقية
+  { id: 1, name: "كرونك ريجولار فيت", type: "crew", price: 750, colors: ["black", "white", "babyblue"], tag: "DROP 01" },
+  { id: 2, name: "هودي ريجولار فيت", type: "hoodie", price: 950, colors: ["white", "black", "babyblue"], tag: "جديد" },
 ];
 
 const TYPE_NAME = { hoodie: "هودي", crew: "كرونك" };
@@ -213,7 +206,7 @@ $("#checkout").addEventListener("click", () => {
   const { items, sub, ship, total } = totals();
   if (!items.length) return toast("السلة فاضية!");
   const lines = items.map((i) => `• ${i.p.name} — ${COLORS[i.color].name} — مقاس ${i.size} × ${i.qty} = ${fmt(i.p.price * i.qty)}`);
-  const msg = `أهلًا كوبر وير 👋\nعايز أطلب:\n${lines.join("\n")}\n\nالمجموع: ${fmt(sub)}\nالشحن: ${ship ? fmt(ship) : "مجاني"}\nالإجمالي: ${fmt(total)}`;
+  const msg = `أهلًا كوبر وير\nعايز أطلب:\n${lines.join("\n")}\n\nالمجموع: ${fmt(sub)}\nالشحن: ${ship ? fmt(ship) : "مجاني"}\nالإجمالي: ${fmt(total)}`;
   window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
 });
 
@@ -261,8 +254,6 @@ document.querySelectorAll(".section__head, .feature, .about__text, .about__media
   .forEach((el) => { el.classList.add("reveal"); io.observe(el); });
 
 // ===== تشغيل =====
-$("#heroArt").innerHTML = garment("hoodie", COLORS.black.hex);
-$("#aboutArt").innerHTML = garment("crew", COLORS.beige.hex) + garment("hoodie", COLORS.copper.hex);
 $("#year").textContent = new Date().getFullYear().toLocaleString("ar-EG", { useGrouping: false });
 renderProducts();
 renderCart();
