@@ -54,3 +54,6 @@ Reference: creatorberry.ai "Dopamine Addiction Loop" reel (68s, 1080x1920, -14.6
 7. **CTA with a reward.** "Comment LOOP and I'll send you…". For us: «اكتب "أنا" وهرد عليك برسالة» or similar, and we actually reply to everyone.
 
 Length: STORY reels go to 20-30s with 2 loops; SHORT stays 9-12s but also gets continuous VO, word captions and a loop ending.
+
+## Instagram account in Composio (from 11 Dec 2026)
+Two Instagram accounts are now connected. @the.unsaid.eg is alias **"instagram_mobile-unlike"**: pass `account="instagram_mobile-unlike"` on every Instagram call (in the workbench: `run_composio_tool(..., account="instagram_mobile-unlike")`). Never use "cooperwear"; it belongs to someone else.
