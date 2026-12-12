@@ -1,7 +1,8 @@
 {
   "permissions": {
     "allow": [
-      "mcp__claude-code-remote__create_trigger"
+      "mcp__claude-code-remote__create_trigger",
+      "mcp__Composio"
     ]
   }
 }
