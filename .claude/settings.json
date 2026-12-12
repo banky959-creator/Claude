@@ -2,7 +2,15 @@
   "permissions": {
     "allow": [
       "mcp__claude-code-remote__create_trigger",
-      "mcp__Composio"
+      "mcp__Composio",
+      "mcp__Composio__*",
+      "mcp__Composio__COMPOSIO_REMOTE_WORKBENCH",
+      "mcp__Composio__COMPOSIO_MULTI_EXECUTE_TOOL",
+      "mcp__Composio__COMPOSIO_SEARCH_TOOLS",
+      "mcp__Composio__COMPOSIO_GET_TOOL_SCHEMAS",
+      "mcp__Composio__COMPOSIO_PROXY_EXECUTE",
+      "mcp__Composio__COMPOSIO_REMOTE_BASH_TOOL",
+      "mcp__Composio__COMPOSIO_MANAGE_CONNECTIONS"
     ]
   }
 }
