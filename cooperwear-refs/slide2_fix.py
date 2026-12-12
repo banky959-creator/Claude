@@ -9,11 +9,14 @@ src=np.array(Image.open(SRC).convert('RGB'))
 g=cv2.cvtColor(src,cv2.COLOR_RGB2GRAY)
 bgm=cv2.medianBlur(g,41).astype(int)
 tm=np.zeros_like(g)
-band=(slice(104,202),slice(165,670))
-tm[band]=((g[band].astype(int)-bgm[band])>18).astype(np.uint8)*255
-tm=cv2.dilate(tm,np.ones((5,5),np.uint8),iterations=2)
+band=(slice(100,206),slice(160,676))
+tm[band]=((g[band].astype(int)-bgm[band])>10).astype(np.uint8)*255
+tm=cv2.dilate(tm,np.ones((5,5),np.uint8),iterations=4)
 bgr=cv2.cvtColor(src,cv2.COLOR_RGB2BGR)
-clean=cv2.inpaint(bgr,tm,9,cv2.INPAINT_NS)
+den=cv2.bilateralFilter(bgr,9,40,9)
+fillc=cv2.inpaint(den,tm,15,cv2.INPAINT_TELEA).astype(np.float32)
+fillc+=np.random.default_rng(1).normal(0,3.0,fillc.shape).astype(np.float32)
+clean=np.where(tm[...,None]>0,fillc,bgr.astype(np.float32)).clip(0,255).astype(np.uint8)
 # 2) monogram: clone fabric texture from the left, feathered, brightness matched
 x0,y0,x1,y1=558,575,640,625; dx=-95
 patch=clean[y0:y1,x0+dx:x1+dx].astype(np.float32)
