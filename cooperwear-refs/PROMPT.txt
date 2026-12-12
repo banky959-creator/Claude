@@ -1,0 +1,12 @@
+Create a vertical 4:5 luxury product photograph for the clothing brand COOPER WEAR. I attached 6 reference images, in this order. Use each one strictly for its stated purpose:
+
+Image 1 = the brand monogram "CW". Reproduce this exact letterform: a high-contrast didone serif C followed by a stencil-cut W made of parallel diagonal strokes. Never turn it into "C/II", "CII", "CM" or any other letters.
+Image 2 = the ICE WHITE crewneck. Copy its exact color, heavyweight brushed cotton fleece, ribbed collar, ribbed cuffs and ribbed hem.
+Image 3 = the BABY BLUE crewneck. Copy its exact pale sky-blue shade and fabric.
+Image 4 = close-up of the chest monogram. It is small, tone-on-tone embroidery in the same color as the fabric, on the wearer's left chest. The logo must look like this on every sweatshirt: subtle and tonal, never a contrasting color, never large.
+Image 5 = the BLACK crewneck. Copy its deep black color and fabric.
+Image 6 = STYLE REFERENCE ONLY. Copy its mood: hard diagonal sunlight with window-blind shadows, dark concrete and travertine materials. Do NOT copy its product details, logo or text.
+
+SCENE: Three COOPER WEAR crewneck sweatshirts, each neatly folded into an identical crisp retail rectangle, ribbed crew collar at the top, the small tonal CW monogram visible on the folded front. They sit side by side in one straight row with equal small gaps. Left to right: Black, Ice White, Baby Blue. They rest on a low dark graphite concrete slab with a thin travertine edge. The background is near-black charcoal concrete fading into black. Hard warm sunlight comes from the upper left at a diagonal and casts crisp parallel window-blind shadow stripes across the wall and over the garments. Deep, rich shadows, low-key luxury mood. Camera slightly above, about 30 degrees, 85mm lens. All three garments are sharp; the fleece texture and rib knit are clearly visible.
+
+RULES: Exactly three sweatshirts. No people, no hangers, no props. No text, words, labels or tags anywhere in the image except the small tonal CW monogram on each sweatshirt. Keep the garment colors true to the references. Photorealistic, high-end editorial product photography. Color palette: onyx #0F0E0D, graphite #26231F, smoke #57504A, travertine #A8977F.
