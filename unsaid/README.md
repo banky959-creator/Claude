@@ -64,6 +64,8 @@ Compare the [SHORT] reels against that baseline after about 5 of them. Note (9 D
 **Result after 5 shorts (6 Dec):** completion improved (50-60% of the reel vs 25-30%), but Instagram reach did not (average about 137 vs 152), and there were zero comments, shares or saves on all five. YouTube is about the same.
 **Decision from 7 Dec: alternate by day.** [SHORT] is 8-10s with one line. [STORY] is 12-15s with a tiny story and a turn, in the style of the typed-then-deleted message reel. Seed comments by having the page post the end-card question as the first comment after each post.
 
+- 12 Dec: first Format v2 reel (metro, IG) reached 1,061 accounts with 1,341 views and 10.2s avg watch in about 13h, against roughly 115-170 reach and 3.7-7.3s for every v1 reel. That's one data point, but a big jump. Keep v2.
+
 ## Log
 | Date | Folder | Hook | Status |
 |---|---|---|---|
@@ -81,7 +83,7 @@ Compare the [SHORT] reels against that baseline after about 5 of them. Note (9 D
 | 2026-12-09 | [STORY] posts/2026-12-09-car-call (setting: car parked in the rain, mum calling, 14s) | بتعرف تخلّي صوتك عادي… وإنت مش عادي خالص؟ | YT Short https://youtube.com/shorts/b3k-CJozLuE (public 9 Dec 12:47) · IG published 9 Dec 23:00 Cairo: https://www.instagram.com/reel/DguZd9HpoBi/ (seed comment posted by the page) |
 | 2026-12-10 | [SHORT] posts/2026-12-10-balcony-online (setting: balcony at night, apartment block across, 9s) | بتفتح الشات… وتلاقيه «متصل الآن»؟ | YT Short https://youtube.com/shorts/Xa3qi5Kw1x4 (public 10 Dec 12:46) · IG published 10 Dec 23:00 Cairo: https://www.instagram.com/reel/Dgw-KnFz40N/ (seed comment posted by the page) |
 | 2026-12-11 | [STORY v2] posts/2026-12-11-metro-stories (setting: metro car at night, 21.8s; first Format v2 reel, rebuilt same evening at owner request) | بتقلّب في الستوريز… وكله مبسوط إلا إنت؟ | YT Short https://youtube.com/shorts/DWTcGztVjjY = v1 cut (public 11 Dec 12:47, kept to preserve its views) · IG = v2, published 11 Dec 23:01 Cairo: https://www.instagram.com/reel/Dg0mb8pAPX9/ (seed comment posted by the page) |
-| 2026-12-12 | [SHORT v2] posts/2026-12-12-cold-tea (setting: kitchen at 3am, kettle + tea going cold, 12.4s) | بتعمل شاي الساعة تلاتة الفجر… وتنساه لحد ما يبرد؟ | publishing |
+| 2026-12-12 | [SHORT v2] posts/2026-12-12-cold-tea (setting: kitchen at 3am, kettle + tea going cold, 12.4s) | بتعمل شاي الساعة تلاتة الفجر… وتنساه لحد ما يبرد؟ | YT Short https://youtube.com/shorts/-KCz80dQpwc (public 12 Dec) · IG container 17968701264078740 scheduled 12 Dec 23:00 Cairo |
 
 ### Old Instagram reels reposted as YouTube Shorts
 The first uploads, made with YOUTUBE_UPLOAD_VIDEO on 28 Nov, all failed on YouTube's side ("Upload failed: Can't process file"). They were re-uploaded on 29 Nov with YOUTUBE_MULTIPART_UPLOAD_VIDEO and processed fine.
