@@ -65,6 +65,7 @@ Compare the [SHORT] reels against that baseline after about 5 of them. Note (9 D
 **Decision from 7 Dec: alternate by day.** [SHORT] is 8-10s with one line. [STORY] is 12-15s with a tiny story and a turn, in the style of the typed-then-deleted message reel. Seed comments by having the page post the end-card question as the first comment after each post.
 
 - 12 Dec: first Format v2 reel (metro, IG) reached 1,061 accounts with 1,341 views and 10.2s avg watch in about 13h, against roughly 115-170 reach and 3.7-7.3s for every v1 reel. That's one data point, but a big jump. Keep v2.
+- 13 Dec: second v2 reel (cold tea, SHORT 12.4s) reached 1,114 on IG in about 14h with 5.4s avg watch (~44%), so v2 is holding at about 1.1k reach vs ~140 for v1. First organic «أنا» comment came in on YouTube.
 
 ## Log
 | Date | Folder | Hook | Status |
@@ -84,7 +85,7 @@ Compare the [SHORT] reels against that baseline after about 5 of them. Note (9 D
 | 2026-12-10 | [SHORT] posts/2026-12-10-balcony-online (setting: balcony at night, apartment block across, 9s) | بتفتح الشات… وتلاقيه «متصل الآن»؟ | YT Short https://youtube.com/shorts/Xa3qi5Kw1x4 (public 10 Dec 12:46) · IG published 10 Dec 23:00 Cairo: https://www.instagram.com/reel/Dgw-KnFz40N/ (seed comment posted by the page) |
 | 2026-12-11 | [STORY v2] posts/2026-12-11-metro-stories (setting: metro car at night, 21.8s; first Format v2 reel, rebuilt same evening at owner request) | بتقلّب في الستوريز… وكله مبسوط إلا إنت؟ | YT Short https://youtube.com/shorts/DWTcGztVjjY = v1 cut (public 11 Dec 12:47, kept to preserve its views) · IG = v2, published 11 Dec 23:01 Cairo: https://www.instagram.com/reel/Dg0mb8pAPX9/ (seed comment posted by the page) |
 | 2026-12-12 | [SHORT v2] posts/2026-12-12-cold-tea (setting: kitchen at 3am, kettle + tea going cold, 12.4s) | بتعمل شاي الساعة تلاتة الفجر… وتنساه لحد ما يبرد؟ | YT Short https://youtube.com/shorts/-KCz80dQpwc (public 12 Dec) · IG published 12 Dec 23:02 Cairo: https://www.instagram.com/reel/Dg2Q5bxti96/ (seed comment posted by the page) |
-| 2026-12-13 | [STORY v2] posts/2026-12-13-street-sent (setting: street walk under streetlights, chat with كريم; head fake: he sends it this time, 24.4s) | لما صاحبك يسألك «إنت كويس؟»… بتقول الحقيقة؟ | publishing |
+| 2026-12-13 | [STORY v2] posts/2026-12-13-street-sent (setting: street walk under streetlights, chat with كريم; head fake: he sends it this time, 24.4s) | لما صاحبك يسألك «إنت كويس؟»… بتقول الحقيقة؟ | YT Short https://youtube.com/shorts/M_PhR1krJgA (public 13 Dec) · IG container 17968800900078740 scheduled 13 Dec 23:00 Cairo |
 
 ### Old Instagram reels reposted as YouTube Shorts
 The first uploads, made with YOUTUBE_UPLOAD_VIDEO on 28 Nov, all failed on YouTube's side ("Upload failed: Can't process file"). They were re-uploaded on 29 Nov with YOUTUBE_MULTIPART_UPLOAD_VIDEO and processed fine.
