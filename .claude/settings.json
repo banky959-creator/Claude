@@ -10,7 +10,12 @@
       "mcp__Composio__COMPOSIO_GET_TOOL_SCHEMAS",
       "mcp__Composio__COMPOSIO_PROXY_EXECUTE",
       "mcp__Composio__COMPOSIO_REMOTE_BASH_TOOL",
-      "mcp__Composio__COMPOSIO_MANAGE_CONNECTIONS"
+      "mcp__Composio__COMPOSIO_MANAGE_CONNECTIONS",
+      "mcp__ElevenLabs__creative_generate_speech",
+      "mcp__ElevenLabs__creative_get_flow_run_status",
+      "mcp__claude-code-remote__send_later",
+      "mcp__claude-code-remote__get_trigger",
+      "mcp__claude-code-remote__update_trigger"
     ]
   }
 }
