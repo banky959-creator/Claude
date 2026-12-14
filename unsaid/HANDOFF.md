@@ -57,3 +57,7 @@ Length: STORY reels go to 20-30s with 2 loops; SHORT stays 9-12s but also gets c
 
 ## Instagram account in Composio (from 11 Dec 2026)
 Two Instagram accounts are now connected. @the.unsaid.eg is alias **"instagram_mobile-unlike"**: pass `account="instagram_mobile-unlike"` on every Instagram call (in the workbench: `run_composio_tool(..., account="instagram_mobile-unlike")`). Never use "cooperwear"; it belongs to someone else.
+
+## Learned 14 Dec
+- CTA: "send this to <specific person>" (e.g. «ابعت الريل ده لصاحبك اللي دايمًا بيسأل») got 20 shares vs 0-1 for every other CTA. Use a send-to-someone CTA by default and keep «اكتب أنا» as an occasional variant.
+- Hook on frame 0: words_caption must show group 0 (faint) from t=0, not wait for the VO; see `if gi else -1.0` in posts/2026-12-14-cafe-ask-first/make.py.
