@@ -61,3 +61,8 @@ Two Instagram accounts are now connected. @the.unsaid.eg is alias **"instagram_m
 ## Learned 14 Dec
 - CTA: "send this to <specific person>" (e.g. «ابعت الريل ده لصاحبك اللي دايمًا بيسأل») got 20 shares vs 0-1 for every other CTA. Use a send-to-someone CTA by default and keep «اكتب أنا» as an occasional variant.
 - Hook on frame 0: words_caption must show group 0 (faint) from t=0, not wait for the VO; see `if gi else -1.0` in posts/2026-12-14-cafe-ask-first/make.py.
+
+## Instagram processing safety (from 14 Dec)
+- The 14 Dec container came back `status_code: ERROR` at publish time. The likely cause is 96 kHz mono audio, which the loudnorm mix produces. Instagram recommends AAC at no more than 48 kHz. The reel re-encoded at 48 kHz stereo processed fine.
+- Always add `-ar 48000 -ac 2` to the final mix command, after `-c:a aac -b:a 192k`.
+- The 23:00 publish job must first read the container's `status_code` with INSTAGRAM_GET_IG_MEDIA (fields id,status_code). If it is ERROR or EXPIRED, re-encode the audio as above, commit and push, create a new container from the new SHA, wait for FINISHED (poll in short workbench cells, since each cell times out at about 60s), then publish.
