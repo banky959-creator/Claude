@@ -11,7 +11,9 @@
       "caption": "Something heavier is coming.\n\nThe next piece from COOPER WEAR. Coming soon.\n\nTurn on notifications so you don't miss it.\n\n#cooperwear #comingsoon #hoodie #egyptianbrand #madeinegypt",
       "status": "pending",
       "permalink": null,
-      "posted_at": null
+      "posted_at": null,
+      "cover": "t01-cover.jpg",
+      "thumb_offset": 5600
     },
     {
       "id": "d01",
