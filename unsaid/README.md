@@ -39,7 +39,8 @@ ffmpeg -i video_music.mp4 -i voiceover.mp3 -filter_complex "[1:a]aresample=44100
 
 ## Publishing
 - The video has to be at a public URL. It gets committed here, and Instagram downloads it from
-  `https://cdn.jsdelivr.net/gh/banky959-creator/Claude@<commit-sha>/unsaid/posts/<folder>/reel.mp4`.
+  `https://raw.githubusercontent.com/banky959-creator/Claude/<commit-sha>/unsaid/posts/<folder>/reel.mp4`.
+  (Until 15 Dec this used jsDelivr. Since 16 Dec jsDelivr answers 403 "Package size exceeded the configured limit of 50 MB" for this repo, so use raw GitHub.)
 - Publishing goes through the Composio Instagram tools: `INSTAGRAM_POST_IG_USER_MEDIA` (with `share_to_feed: true`), then `INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH`.
 - Reels published through the API go to everyone, followers included. The API can't post trial reels or share a trial reel to followers, so the owner does those in the app.
 - YouTube Shorts go to channel `UCLF44Avgk1MKiC7NZAitMlQ` ("The Unsaid", @theunsaideg).
@@ -68,6 +69,7 @@ Compare the [SHORT] reels against that baseline after about 5 of them. Note (9 D
 - 13 Dec: second v2 reel (cold tea, SHORT 12.4s) reached 1,114 on IG in about 14h with 5.4s avg watch (~44%), so v2 is holding at about 1.1k reach vs ~140 for v1. First organic «أنا» comment came in on YouTube.
 - 14 Dec: the street-sent STORY v2 (share CTA «ابعت الريل ده لصاحبك…») got **20 shares** in about 14h (every earlier reel had 0-1), plus 1,342 reach, 24 likes, 3 saves and 10.0s avg watch. The send-to-a-friend CTA plus a hopeful turn clearly beats the «اكتب أنا» CTA for shares. Default CTA from now on: send it to a specific person.
 - 15 Dec: the café SHORT v2 (send CTA, no hopeful turn) got 1,117 reach, 5.6s avg watch, 14 likes and 5 shares in about 14h. Shares beat every non-send CTA but stay well below the street STORY's 20. A STORY with a payoff plus a send CTA is still the strongest mix.
+- 16 Dec: the office STORY v2 got 1,249 reach and 8.7s avg watch (~40%) but **0 shares**. Its CTA asked you to send it to «the one who always leaves the office last», which reads like labelling a friend a workaholic. The street reel (20 shares) and café reel (5) worked because sending the reel *was* the caring act. Rule: the CTA should make sending the reel itself say something kind to the person who gets it. Today's rooftop SHORT tests this directly: «لو حد بعتلك الريل ده… يبقى فاكرك».
 
 ## Log
 | Date | Folder | Hook | Status |
@@ -90,6 +92,7 @@ Compare the [SHORT] reels against that baseline after about 5 of them. Note (9 D
 | 2026-12-13 | [STORY v2] posts/2026-12-13-street-sent (setting: street walk under streetlights, chat with كريم; head fake: he sends it this time, 24.4s) | لما صاحبك يسألك «إنت كويس؟»… بتقول الحقيقة؟ | YT Short https://youtube.com/shorts/M_PhR1krJgA (public 13 Dec) · IG published 13 Dec 23:00 Cairo: https://www.instagram.com/reel/Dg4tP_muvb4/ (seed comment posted by the page) |
 | 2026-12-14 | [SHORT v2] posts/2026-12-14-cafe-ask-first (setting: café table at the end of the night, two friends both on phones; share CTA, 10.6s) | قاعد مستني صاحبك يسألك «مالك؟»… عشان تحكي؟ | YT Short https://youtube.com/shorts/q7lc095ImkQ (public 14 Dec) · IG published 14 Dec 23:03 Cairo: https://www.instagram.com/reel/Dg8X3lBCCrq/ (first container failed processing with status ERROR; audio re-encoded to 48 kHz stereo and a new container published fine; seed comment posted by the page) |
 | 2026-12-15 | [STORY v2] posts/2026-12-15-office-one-minute (setting: office desk after hours, then the next morning; head fake: he lists every mistake expecting to be fired, the boss only asks «إنت كويس؟», 21.8s) | مديرك يبعتلك الساعة حداشر بالليل: «عندك دقيقة بكرة الصبح؟»… ونمت؟ | YT Short https://youtube.com/shorts/EChXl4SsQjU (public 15 Dec 12:50) · IG published 15 Dec 23:00 Cairo: https://www.instagram.com/reel/Dg92mz6oVz5/ (seed comment posted by the page) |
+| 2026-12-16 | [SHORT v2] posts/2026-12-16-rooftop-remembers (setting: Cairo rooftop at night, laundry line and water tank; head fake: the «someone» is on the next roof, also on his phone; sending the reel is the message, 10.6s) | لو حد بعتلك الريل ده… يبقى فاكرك. | YT Short https://youtube.com/shorts/EiTtQRnWlD0 (public 16 Dec 12:48) · IG container 17969080461078740 FINISHED (video_url from raw.githubusercontent), publish scheduled 16 Dec 23:00 Cairo |
 
 ### Old Instagram reels reposted as YouTube Shorts
 The first uploads, made with YOUTUBE_UPLOAD_VIDEO on 28 Nov, all failed on YouTube's side ("Upload failed: Can't process file"). They were re-uploaded on 29 Nov with YOUTUBE_MULTIPART_UPLOAD_VIDEO and processed fine.

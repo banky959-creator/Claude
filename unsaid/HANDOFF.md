@@ -12,7 +12,7 @@ Reply to the owner in Egyptian Arabic.
 - **ElevenLabs voiceover:** model `eleven_v4`, voice `K8FOFikqnvN14gWsgd9R` ("Genzahgh Egypt voice"), `generations_count` 1. Costs about 2-4 cents per reel.
 - **Magnific:** free plan, so no voiceover there.
 - **Files:** branch `claude/magical-einstein-q0r55m` of `banky959-creator/Claude` (a public repo). Each reel lives in `unsaid/posts/<date>-<slug>/` as `make.py`, `voiceover.mp3`, `reel.mp4` and `caption.txt`. The font is in `unsaid/tools/fonts/Cairo.ttf`.
-- **Publishing (Instagram):** create the container with `video_url` = `https://cdn.jsdelivr.net/gh/banky959-creator/Claude@<commit-sha>/unsaid/posts/<folder>/reel.mp4`, then `INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH` at 23:00 Cairo time.
+- **Publishing (Instagram):** create the container with `video_url` = `https://raw.githubusercontent.com/banky959-creator/Claude/<commit-sha>/unsaid/posts/<folder>/reel.mp4`, then `INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH` at 23:00 Cairo time.
 - **Publishing (YouTube):**
   1. In the Composio workbench, download the reel and stage it with `upload_local_file`.
   2. Upload it with `YOUTUBE_MULTIPART_UPLOAD_VIDEO`, set to private. Never use `YOUTUBE_UPLOAD_VIDEO`: its uploads failed with "Can't process file".
