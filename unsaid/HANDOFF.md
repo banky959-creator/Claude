@@ -12,7 +12,7 @@ Reply to the owner in Egyptian Arabic.
 - **ElevenLabs voiceover:** model `eleven_v4`, voice `K8FOFikqnvN14gWsgd9R` ("Genzahgh Egypt voice"), `generations_count` 1. Costs about 2-4 cents per reel.
 - **Magnific:** free plan, so no voiceover there.
 - **Files:** branch `claude/magical-einstein-q0r55m` of `banky959-creator/Claude` (a public repo). Each reel lives in `unsaid/posts/<date>-<slug>/` as `make.py`, `voiceover.mp3`, `reel.mp4` and `caption.txt`. The font is in `unsaid/tools/fonts/Cairo.ttf`.
-- **Publishing (Instagram):** create the container with `video_url` = `https://raw.githubusercontent.com/banky959-creator/Claude/<commit-sha>/unsaid/posts/<folder>/reel.mp4`, then `INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH` at 23:00 Cairo time.
+- **Publishing (Instagram):** create the container with `video_url` = `https://raw.githubusercontent.com/banky959-creator/Claude/<commit-sha>/unsaid/posts/<folder>/reel.mp4`, then `INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH` at 20:30 Cairo time (moved from 23:00 on 19 Dec after the 23:00 reels stalled).
 - **Publishing (YouTube):**
   1. In the Composio workbench, download the reel and stage it with `upload_local_file`.
   2. Upload it with `YOUTUBE_MULTIPART_UPLOAD_VIDEO`, set to private. Never use `YOUTUBE_UPLOAD_VIDEO`: its uploads failed with "Can't process file".
@@ -65,4 +65,4 @@ Two Instagram accounts are now connected. @the.unsaid.eg is alias **"instagram_m
 ## Instagram processing safety (from 14 Dec)
 - The 14 Dec container came back `status_code: ERROR` at publish time. The likely cause is 96 kHz mono audio, which the loudnorm mix produces. Instagram recommends AAC at no more than 48 kHz. The reel re-encoded at 48 kHz stereo processed fine.
 - Always add `-ar 48000 -ac 2` to the final mix command, after `-c:a aac -b:a 192k`.
-- The 23:00 publish job must first read the container's `status_code` with INSTAGRAM_GET_IG_MEDIA (fields id,status_code). If it is ERROR or EXPIRED, re-encode the audio as above, commit and push, create a new container from the new SHA, wait for FINISHED (poll in short workbench cells, since each cell times out at about 60s), then publish.
+- The nightly publish job (20:30 Cairo since 19 Dec) must first read the container's `status_code` with INSTAGRAM_GET_IG_MEDIA (fields id,status_code). If it is ERROR or EXPIRED, re-encode the audio as above, commit and push, create a new container from the new SHA, wait for FINISHED (poll in short workbench cells, since each cell times out at about 60s), then publish.
