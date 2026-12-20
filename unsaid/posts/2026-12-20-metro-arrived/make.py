@@ -1,0 +1,473 @@
+# [SHORT v2] Reel: "راجع في المترو… وشايف وشك في الشباك أتعب من الصبح." (setting: metro car at night, the other train passing) — 1080x1920, 30fps, 13.1s
+# share mechanic: sending the reel IS the message «وصلت؟ طمّني» — someone is waiting for you to get home.
+import math, subprocess, sys, wave
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+
+OUT, FONT = sys.argv[1], sys.argv[2]
+W, H, FPS, DUR = 1080, 1920, 30, 13.1
+N = int(DUR * FPS)
+WHITE, YELLOW, MUTED, RED = (240, 240, 245), (245, 185, 66), (150, 160, 190), (235, 70, 70)
+BG1, BG2 = (9, 13, 32), (24, 32, 66)
+
+def font(size, w=b"Bold"):
+    f = ImageFont.truetype(FONT, size); f.set_variation_by_name(w); return f
+F_CAP = font(96, b"Black"); F_CHAT = font(56, b"SemiBold"); F_SMALL = font(38, b"Regular")
+F_NAME = font(46, b"Bold"); F_HANDLE = font(42, b"SemiBold")
+F_CLOCK = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf", 46)
+
+def clamp(x, a=0.0, b=1.0): return max(a, min(b, x))
+def ease(x): x = clamp(x); return x * x * (3 - 2 * x)
+def ease_out(x): x = clamp(x); return 1 - (1 - x) ** 3
+def back(x):  # overshoot pop
+    x = clamp(x); c = 1.9; return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2
+def lerp(a, b, k): return a + (b - a) * k
+
+def T(d, xy, s, f, fill, anchor="ma"):
+    d.text(xy, s, font=f, fill=fill, direction="rtl", language="ar", anchor=anchor)
+
+# ---------- static assets ----------
+g = np.zeros((H, W, 3), np.uint8); tt_ = np.linspace(0, 1, H)[:, None]
+for c in range(3): g[:, :, c] = (BG1[c] * (1 - tt_) + BG2[c] * tt_).astype(np.uint8)
+BASE = Image.fromarray(g).convert("RGBA")
+rng = np.random.default_rng(7)
+STARS = [(rng.uniform(0, W), rng.uniform(0, H * .6), rng.uniform(1, 3.2), rng.uniform(0, 6.3), rng.uniform(.5, 2)) for _ in range(90)]
+
+def glow_img(w, h, color, blur):
+    im = Image.new("RGBA", (w + 4 * blur, h + 4 * blur), (0, 0, 0, 0))
+    ImageDraw.Draw(im).ellipse([2 * blur, 2 * blur, 2 * blur + w, 2 * blur + h], fill=color)
+    return im.filter(ImageFilter.GaussianBlur(blur))
+PHONE_GLOW = glow_img(420, 420, (150, 190, 255, 110), 50)
+MOON_GLOW = glow_img(260, 260, (235, 232, 200, 70), 40)
+YEL_GLOW = glow_img(700, 700, (245, 185, 66, 90), 80)
+
+def text_layer(s, f, fill, shadow=True):
+    d0 = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
+    bb = d0.textbbox((0, 0), s, font=f, direction="rtl", language="ar")
+    w, h = bb[2] - bb[0] + 40, bb[3] - bb[1] + 50
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    if shadow: d.text((20 - bb[0] + 4, 20 - bb[1] + 5), s, font=f, fill=(0, 0, 0, 150), direction="rtl", language="ar")
+    d.text((20 - bb[0], 20 - bb[1]), s, font=f, fill=fill, direction="rtl", language="ar")
+    return im
+
+def paste_scaled(img, layer, cx, cy, s=1.0, alpha=1.0, rot=0.0):
+    if s <= 0.01 or alpha <= 0: return
+    L = layer
+    if abs(s - 1) > 1e-3: L = L.resize((max(1, int(L.width * s)), max(1, int(L.height * s))), Image.BILINEAR)
+    if rot: L = L.rotate(rot, Image.BILINEAR, expand=True)
+    if alpha < 1:
+        a = L.getchannel("A").point(lambda v: int(v * alpha)); L = L.copy(); L.putalpha(a)
+    img.alpha_composite(L, (int(cx - L.width / 2), int(cy - L.height / 2)))
+
+CAP_CACHE = {}
+def cap(s, color):
+    k = (s, color)
+    if k not in CAP_CACHE:
+        L = text_layer(s, F_CAP, color)
+        if L.width > 900: L = L.resize((900, int(L.height * 900 / L.width)), Image.LANCZOS)
+        CAP_CACHE[k] = L
+    return CAP_CACHE[k]
+
+def caption(img, tt, t0, l1, l2, y=300, t_out=None, t2=None):
+    """pop-in captions; l1 at t0, l2 at t2 (default t0+0.25)."""
+    if tt < t0: return
+    t2 = t0 + 0.25 if t2 is None else t2
+    fade = 1.0 if t_out is None else 1 - ease((tt - t_out) / 0.25)
+    if l1:
+        k = (tt - t0) / 0.35
+        paste_scaled(img, cap(l1, WHITE + (255,)), W / 2, y, back(k) if k < 1 else 1, clamp(k * 3) * fade)
+    if l2 and tt >= t2:
+        k = (tt - t2) / 0.35
+        yy = y + (130 if l1 else 0)
+        wob = 1 + 0.025 * math.sin((tt - t2) * 5)
+        paste_scaled(img, cap(l2, YELLOW + (255,)), W / 2, yy, (back(k) if k < 1 else 1) * wob, clamp(k * 3) * fade)
+
+# chat bubbles (ghost messages)
+def bubble_img(s, mine=True, ghost=False):
+    d0 = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
+    bb = d0.textbbox((0, 0), s, font=F_CHAT, direction="rtl", language="ar")
+    w, h = bb[2] - bb[0] + 70, 104
+    im = Image.new("RGBA", (w + 20, h + 20), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    col = (48, 70, 150, 255) if mine else (38, 46, 78, 255)
+    if ghost: col = (60, 80, 160, 200)
+    d.rounded_rectangle([10, 10, 10 + w, 10 + h], 38, fill=col, outline=(150, 170, 255, 200) if ghost else None, width=3)
+    d.text((10 + w - 35, 10 + h // 2), s, font=F_CHAT, fill=WHITE, direction="rtl", language="ar", anchor="rm")
+    return im
+def tint_yellow(im):
+    px = np.array(im); mask = px[:, :, 3] > 0
+    px[mask, 0:3] = (np.array([245, 185, 66]) * 0.6 + px[mask, 0:3] * 0.4).astype(np.uint8)
+    return Image.fromarray(px)
+VD = 0.2
+
+
+# ---------- world: metro car at night, window, the other train passing (loop-safe) ----------
+TAU = 2 * math.pi
+def lf(n): return TAU * n / DUR
+F_CARD = font(46, b"Bold"); F_CS = font(38, b"SemiBold"); F_ROW = font(44, b"Bold"); F_ROWS = font(36, b"SemiBold")
+F_LED = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf", 34); F_PIN = font(40, b"Black")
+F_LEDA = font(40, b"Bold")
+WX0, WY0, WX1, WY1 = 70, 560, 1010, 1130
+rng2 = np.random.default_rng(20)
+STREAKS = [(rng2.uniform(0, 3000), rng2.uniform(WY0 + 20, WY1 - 20), rng2.uniform(80, 340), rng2.uniform(2, 7),
+            [(245, 185, 66), (255, 240, 210), (150, 190, 255), (235, 120, 90)][rng2.integers(0, 4)], int(rng2.integers(4, 10))) for _ in range(46)]
+BLDG = [(rng2.uniform(0, 2400), rng2.uniform(120, 420), rng2.uniform(90, 220)) for _ in range(16)]
+T_REFL = 2.12 + VD; T_TIRED = 2.96 + VD
+T_TRAIN0, T_TRAIN1 = 7.3, 12.95
+T_SEE = 7.48 + VD; T_PLANE = 9.2 + VD; T_MSG = 11.2 + VD
+
+def sway(tt): return 6 * math.sin(lf(5) * tt) + 2 * math.sin(lf(15) * tt)
+
+def other_train(img, tt):
+    if not (T_TRAIN0 <= tt < T_TRAIN1): return None
+    kin = ease((tt - T_TRAIN0) / 1.0); kout = ease((tt - (T_TRAIN1 - 1.0)) / 1.0)
+    x = lerp(W + 100, 0, kin) + lerp(0, -1200, kout)          # left edge of the other car
+    L = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(L)
+    d.rectangle([x, WY0 + 30, x + 1300, WY1 - 10], fill=(38, 44, 74, 255))
+    for k in range(3):                                            # its windows, warm inside
+        wx = x + 80 + k * 420
+        d.rounded_rectangle([wx, WY0 + 90, wx + 330, WY1 - 120], 24, fill=(70, 62, 52, 255), outline=(90, 98, 130, 255), width=6)
+    # the someone, standing in the middle window, holding the strap, on the way home
+    fx, fy = x + 80 + 420 + 165, WY0 + 210
+    col = (225, 205, 170, 255)
+    d.ellipse([fx - 40, fy - 40, fx + 40, fy + 40], fill=(30, 28, 34, 255), outline=col, width=6)
+    d.line([fx, fy + 40, fx, fy + 230], fill=col, width=7); d.line([fx, fy + 70, fx + 30, fy - 90], fill=col, width=7)
+    d.line([fx, fy + 70, fx - 50, fy + 150], fill=col, width=7)
+    lit = clamp((tt - T_MSG) / .3)
+    if lit > 0:
+        g = glow_img(160, 160, (150, 190, 255, int(120 * lit)), 24); L.alpha_composite(g, (int(fx - 50 - 80), int(fy + 150 - 80))); d = ImageDraw.Draw(L)
+    d.rounded_rectangle([fx - 64, fy + 128, fx - 36, fy + 172], 5, fill=tuple(int(lerp(40, v, lit)) for v in (215, 232, 255)) + (255,))
+    m = Image.new("L", (W, H), 0); ImageDraw.Draw(m).rectangle([WX0, WY0, WX1, WY1], fill=255)
+    L.putalpha(Image.fromarray(np.minimum(np.asarray(L.getchannel("A")), np.asarray(m))))
+    img.alpha_composite(L)
+    return (fx, fy)
+
+def window_outside(img, tt):
+    d = ImageDraw.Draw(img)
+    d.rectangle([WX0, WY0, WX1, WY1], fill=(12, 17, 38))
+    for (bx, bh, bw) in BLDG:
+        x = WX1 - ((bx + tt / DUR * 2 * 2400) % 2400) + 300
+        d.rectangle([x, WY1 - bh, x + bw, WY1], fill=(20, 26, 52))
+        for wy in range(int(WY1 - bh + 20), WY1 - 20, 46):
+            for wx in range(int(x + 16), int(x + bw - 16), 40):
+                if (int(wx * 7 + wy * 3 + bx)) % 5 == 0: d.rectangle([wx, wy, wx + 14, wy + 18], fill=(170, 140, 70))
+    st = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sd = ImageDraw.Draw(st)
+    for (sx, sy, ln, th, col, nn) in STREAKS:
+        x = WX1 + 200 - ((sx + tt / DUR * nn * 3000) % 3000)
+        sd.line([x, sy, x + ln, sy], fill=col + (230,), width=int(th))
+    img.alpha_composite(st.filter(ImageFilter.GaussianBlur(3))); img.alpha_composite(st)
+    d = ImageDraw.Draw(img)
+    for k in range(3):
+        x = WX1 + 100 - ((k * 700 + tt / DUR * 14 * 2100) % 2100)
+        d.rectangle([x, WY0, x + 46, WY1], fill=(8, 10, 22))
+
+def stick(d, x, y, col, r=66):
+    d.ellipse([x - r, y - r, x + r, y + r], fill=(18, 22, 44), outline=col, width=9)
+    for ox in (-22, 22): d.ellipse([x + ox - 8, y - 8 + 14 - 9, x + ox + 8, y - 8 + 14 + 9], fill=col)
+    neck = y + r
+    d.line([x, neck, x, neck + 250], fill=col, width=10)
+    d.line([x, neck + 60, x - 70, neck + 190], fill=col, width=10); d.line([x - 70, neck + 190, x - 10, neck + 215], fill=col, width=10)
+    d.line([x, neck + 60, x + 70, neck + 190], fill=col, width=10); d.line([x + 70, neck + 190, x + 10, neck + 215], fill=col, width=10)
+    d.line([x, neck + 250, x - 60, neck + 300], fill=col, width=10); d.line([x - 60, neck + 300, x - 70, neck + 470], fill=col, width=10)
+    d.line([x, neck + 250, x + 60, neck + 300], fill=col, width=10); d.line([x + 60, neck + 300, x + 70, neck + 470], fill=col, width=10)
+
+STATIONS = "المحطة الجاية: السادات … ثم: محمد نجيب … ثم: العتبة …   "
+def led(img, tt):
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([170, 455, 910, 520], 16, fill=(8, 6, 10), outline=(60, 60, 80), width=4)
+    L = LED_STRIP
+    off = (tt / DUR) * L.width                                  # one full scroll per loop
+    m = Image.new("RGBA", (720, 56), (0, 0, 0, 0))
+    m.alpha_composite(L, (int(off - L.width), 0)); m.alpha_composite(L, (int(off), 0))
+    img.alpha_composite(m, (180, 460))
+def _led():
+    t = text_layer(STATIONS, F_LEDA, (255, 150, 60, 255), False)
+    t = t.crop((0, max(0, t.height // 2 - 28), t.width, t.height // 2 + 28))
+    return t
+LED_STRIP = _led()
+
+def metro(tt, refl=0.0):
+    sw = sway(tt)
+    img = Image.new("RGBA", (W, H), (14, 17, 34, 255))
+    window_outside(img, tt)
+    spot = other_train(img, tt)
+    d = ImageDraw.Draw(img)
+    rf = Image.new("RGBA", (W, H), (0, 0, 0, 0)); rd = ImageDraw.Draw(rf)
+    rx, ry = 600 + sw * .6, 860
+    a = int(60 + 120 * refl)
+    rd.ellipse([rx - 60, ry - 60, rx + 60, ry + 60], outline=(200, 210, 240, a), width=7)
+    rd.line([rx, ry + 60, rx, ry + 260], fill=(200, 210, 240, int(a * .75)), width=8)
+    img.alpha_composite(rf.filter(ImageFilter.GaussianBlur(2)))
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([WX0 - 18, WY0 - 18, WX1 + 18, WY1 + 18], 34, outline=(46, 54, 86), width=22)
+    d.line([(WX0 + WX1) // 2, WY0, (WX0 + WX1) // 2, WY1], fill=(46, 54, 86), width=14)
+    d.rectangle([0, 0, W, 150], fill=(10, 12, 26))
+    d.line([0, 420, W, 420], fill=(70, 78, 110), width=10)
+    led(img, tt); d = ImageDraw.Draw(img)
+    d.rectangle([0, 1520, W, 1600], fill=(40, 48, 84)); d.rectangle([0, 1600, W, 1700], fill=(24, 28, 50)); d.rectangle([0, 1700, W, H], fill=(10, 11, 22))
+    d.line([140, 420, 140, 1700], fill=(80, 88, 120), width=12)   # pole
+    x, y = 610 + sw, 1150
+    stick(d, x, y, WHITE)
+    px, py = x, y + 66 + 220
+    on = .7 + .3 * clamp((tt - T_PLANE + .2) / .2) * (1 - clamp((tt - T_PLANE - 1.2) / .3))
+    gl = PHONE_GLOW.copy(); gl.putalpha(gl.getchannel("A").point(lambda v: int(v * on)))
+    img.alpha_composite(gl, (int(px - gl.width / 2), int(py - gl.height / 2))); d = ImageDraw.Draw(img)
+    d.rounded_rectangle([px - 40, py - 62, px + 40, py + 62], 12, fill=(20, 24, 40), outline=(200, 210, 240), width=4)
+    d.rectangle([px - 30, py - 50, px + 30, py + 50], fill=(70, 100, 190))
+    if T_REFL <= tt < 4.3:                                      # ring around your reflection
+        k = (tt - T_REFL) / .4; aa = 1 - clamp((tt - 4.0) / .3); rr = 110 * (back(k) if k < 1 else 1)
+        d.ellipse([rx - rr, ry + 60 - rr, rx + rr, ry + 60 + rr], outline=YELLOW + (int(255 * aa),), width=7)
+    return img, spot, (px, py)
+
+# ---------- phone close-up: inbox, nobody asked "وصلت؟" ----------
+PX, PY, PW, PH = 150, 520, 780, 1260
+ROWS = [("الشغل", "الملف اتبعت؟", "٩:١٢ م"), ("جروب الدفعة", "٩٩+ رسالة", "٨:٤٠ م"), ("البنك", "تم خصم مبلغ…", "٦:٠٥ م"), ("خدمة العملاء", "شكراً لتواصلك", "٤:٣٠ م")]
+T_SEARCH = 6.28 + VD
+def phone(tt):
+    img, _, _ = metro(tt)
+    img = img.filter(ImageFilter.BoxBlur(14)); img.alpha_composite(Image.new("RGBA", (W, H), (6, 8, 18, 150))); d = ImageDraw.Draw(img)
+    d.rounded_rectangle([PX - 8, PY - 8, PX + PW + 8, PY + PH + 8], 92, fill=(60, 80, 160, 90))
+    d.rounded_rectangle([PX, PY, PX + PW, PY + PH], 84, fill=(12, 15, 30), outline=(90, 100, 150), width=6)
+    sx, sy, sw = PX + 22, PY + 22, PW - 44
+    T(d, (sx + sw - 50, sy + 30), "الرسايل", font(66, b"Black"), WHITE, anchor="ra")
+    d.rounded_rectangle([sx + 40, sy + 150, sx + sw - 40, sy + 240], 45, fill=(26, 32, 62))
+    q = "وصلت؟"
+    if tt >= T_SEARCH - .5:
+        n = int(len(q) * clamp((tt - (T_SEARCH - .5)) / .45))
+        T(d, (sx + sw - 90, sy + 166), q[:n], F_ROW, WHITE, anchor="ra")
+    else:
+        T(d, (sx + sw - 90, sy + 170), "بحث", F_ROWS, MUTED, anchor="ra")
+    d.ellipse([sx + sw - 76, sy + 178, sx + sw - 50, sy + 204], outline=MUTED, width=4)
+    y = sy + 290
+    gone = clamp((tt - T_SEARCH) / .3)
+    for j, (nm, msg, tm) in enumerate(ROWS):
+        ts = 4.4 + VD + j * .25
+        if tt < ts - .2: break
+        k = clamp((tt - (ts - .2)) / .25) * (1 - gone)
+        if k <= 0: continue
+        row = Image.new("RGBA", (sw - 60, 150), (0, 0, 0, 0)); rd = ImageDraw.Draw(row)
+        rd.ellipse([row.width - 110, 25, row.width - 10, 125], fill=(50, 58, 96))
+        T(rd, (row.width - 60, 75), nm[0], F_ROW, WHITE, anchor="mm")
+        T(rd, (row.width - 135, 22), nm, F_ROW, WHITE, anchor="ra")
+        T(rd, (row.width - 135, 84), msg, F_ROWS, MUTED, anchor="ra")
+        rd.text((20, 30), tm, font=F_ROWS, fill=MUTED, direction="rtl", language="ar")
+        paste_scaled(img, row, sx + sw / 2, y + 75 + 40 * (1 - ease(k)), 1, k)
+        y += 165
+    if gone > 0:
+        d = ImageDraw.Draw(img)
+        k = (tt - T_SEARCH) / .3
+        L = text_layer("مفيش نتايج", font(60, b"Black"), MUTED + (255,), False)
+        paste_scaled(img, L, sx + sw / 2, sy + 560, back(k) if k < 1 else 1, clamp(k * 3))
+        L2 = text_layer("محدش سأل", F_CS, (120, 126, 150, 255), False)
+        paste_scaled(img, L2, sx + sw / 2, sy + 650, 1, clamp((tt - T_SEARCH - .3) / .3))
+    return img
+
+def msg_bubble():
+    L = text_layer("وصلت؟ طمّني", font(54, b"Black"), (18, 20, 36, 255), False)
+    bb = Image.new("RGBA", (L.width + 130, L.height + 30), (0, 0, 0, 0)); d = ImageDraw.Draw(bb)
+    d.rounded_rectangle([0, 0, bb.width - 1, bb.height - 1], 44, fill=YELLOW + (255,)); bb.alpha_composite(L, (100, 15))
+    S = 54; cx, cy = 56, bb.height / 2
+    pts = [(cx + 1.6 * 16 * math.sin(t) ** 3, cy - 1.6 * (13 * math.cos(t) - 5 * math.cos(2 * t) - 2 * math.cos(3 * t) - math.cos(4 * t)) - 2) for t in np.linspace(0, TAU, 60)]
+    d.polygon(pts, fill=(200, 70, 80))
+    return bb
+MSG = msg_bubble()
+
+_sc = np.zeros((560, W, 4), np.uint8); _sc[:, :, :3] = (8, 10, 22)
+_sc[:, :, 3] = (235 * np.clip(1.15 - np.linspace(0, 1, 560), 0, 1) ** 1.4).astype(np.uint8)[:, None]
+SCRIM = Image.fromarray(_sc, "RGBA")
+WORDS = [("راجع",.08),("في",.44),("*المترو…",.6),
+         ("وشايف",1.6),("وشك",2.12),("في",2.36),("*الشباك",2.44),
+         ("*أتعب",2.96),("من",3.28),("الصبح.",3.44),
+         ("ومحدش",4.4),("*سألك",4.92),("النهارده:",5.24),
+         ("*وصلت؟",6.28),
+         ("لو",7.12),("حد",7.32),("*بتحبه",7.48),("لسه",8.0),("في",8.2),("الطريق…",8.36),
+         ("*ابعتهوله.",9.2),
+         ("يعرف",10.24),("إن",10.64),("في",10.8),("حد",11.0),("*مستنيه",11.2),("يوصل.",11.76)]
+GROUPS = [(0,3),(3,7),(7,10),(10,13),(13,14),(14,20),(20,21),(21,27)]
+GROUP_END = 12.65
+F_W = font(92, b"Black")
+WCACHE = {}
+def word_layer(w, state):
+    k = (w, state)
+    if k not in WCACHE:
+        key = w.startswith("*"); s = w.lstrip("*")
+        if key and state == 1:
+            L = text_layer(s, F_W, (18, 20, 36, 255), False)
+            box = Image.new("RGBA", (L.width + 44, L.height + 14), (0, 0, 0, 0))
+            ImageDraw.Draw(box).rounded_rectangle([0, 0, box.width - 1, box.height - 1], 22, fill=YELLOW + (255,))
+            box.alpha_composite(L, (22, 7)); L = box
+        else:
+            L = text_layer(s, F_W, WHITE + (255,))
+        WCACHE[k] = L
+    return WCACHE[k]
+def draw_group(img, tt, gi, fade=1.0, ghost=False, y=270):
+    a, b = GROUPS[gi]; ws = WORDS[a:b]
+    layers = [word_layer(w, 1) for w, _ in ws]
+    gap = 24; tot = sum(L.width for L in layers) + gap * (len(layers) - 1)
+    sc = min(1.0, 980 / tot)
+    x = W / 2 + tot * sc / 2
+    for (w, ws_t), L in zip(ws, layers):
+        cx = x - L.width * sc / 2
+        ts = ws_t + VD
+        if not ghost and tt >= ts:
+            k = (tt - ts) / .18
+            paste_scaled(img, L, cx, y, sc * (back(k) if k < 1 else 1), clamp(k * 4) * fade)
+        else:
+            paste_scaled(img, word_layer(w, 0), cx, y, sc, .42 * fade)
+        x -= L.width * sc + gap * sc
+def words_caption(img, tt):
+    if tt >= GROUP_END:
+        draw_group(img, tt, 0, clamp((tt - GROUP_END) / .25), ghost=True); return
+    for gi, (a, b) in enumerate(GROUPS):
+        g0 = WORDS[a][1] + VD if gi else -1.0
+        g1 = (WORDS[GROUPS[gi + 1][0]][1] + VD) if gi + 1 < len(GROUPS) else GROUP_END
+        if not (g0 - .05 <= tt < g1): continue
+        fade = 1 - clamp((tt - (g1 - .1)) / .1) if gi + 1 == len(GROUPS) else 1
+        draw_group(img, tt, gi, fade); return
+
+
+PZ = (610, 1436)
+def frame(i):
+    tt = i / FPS
+    refl = clamp((tt - T_REFL) / .3) * (1 - clamp((tt - 3.9) / .4))
+    if tt < 4.25:
+        k = ease((tt - 3.5) / .75)
+        m, _, _ = metro(tt, refl)
+        img = cam(m, lerp(1.0, 1.3, k), lerp(W / 2, PZ[0], k), lerp(H / 2, PZ[1] - 100, k)).convert("RGBA")
+    elif tt < 4.6:
+        k = ease((tt - 4.25) / .35)
+        m, _, _ = metro(tt)
+        a = cam(m, lerp(1.3, 3.0, k), PZ[0], PZ[1] - 100 * (1 - k), blur=8 * k)
+        b = cam(phone(tt), lerp(1.8, 1.0, k), W / 2, H / 2 + 60, blur=8 * (1 - k))
+        img = Image.blend(a, b, k).convert("RGBA")
+    elif tt < 7.05:
+        img = cam(phone(tt), 1.0 + .015 * (tt - 4.6), W / 2, H / 2 + 60).convert("RGBA")
+    elif tt < 7.4:
+        k = ease((tt - 7.05) / .35)
+        m, _, _ = metro(tt)
+        a = cam(phone(tt), lerp(1.04, 1.8, k), W / 2, H / 2 + 60, blur=8 * k)
+        b = cam(m, lerp(2.2, 1.0, k), lerp(PZ[0], W / 2, k), lerp(PZ[1], H / 2, k), blur=8 * (1 - k))
+        img = Image.blend(a, b, k).convert("RGBA")
+    else:
+        img, spot, ph = metro(tt)
+        d = ImageDraw.Draw(img)
+        if spot and T_SEE <= tt < T_PLANE + .2:                 # ring around the someone on the other train
+            k = (tt - T_SEE) / .4; a = 1 - clamp((tt - T_PLANE) / .2); rr = 120 * (back(k) if k < 1 else 1)
+            d.ellipse([spot[0] - rr, spot[1] + 60 - rr, spot[0] + rr, spot[1] + 60 + rr], outline=YELLOW + (int(255 * a),), width=7)
+        if spot and T_PLANE <= tt < T_PLANE + 1.0:
+            k = ease((tt - T_PLANE) / 1.0)
+            px, py = lerp(ph[0], spot[0], k), lerp(ph[1] - 60, spot[1] + 120, k) - 220 * math.sin(math.pi * k)
+            d.polygon([(px - 56, py - 16), (px + 42, py - 42), (px + 22, py - 6), (px + 36, py + 36)], fill=YELLOW)
+        if spot and tt >= T_MSG:
+            k = (tt - T_MSG) / .3; a = 1 - clamp((tt - (T_TRAIN1 - 1.0)) / .35)
+            paste_scaled(img, MSG, clamp(spot[0], 300, 780), WY0 + 40, back(k) if k < 1 else 1, a * clamp(k * 3))
+    if tt >= 12.55:
+        k = math.sin(math.pi * clamp((tt - 12.55) / (DUR - 12.55)))
+        img = Image.blend(img, img.filter(ImageFilter.BoxBlur(3)), .6 * k)
+        sl = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sd = ImageDraw.Draw(sl)
+        for yy in range(0, H, 8): sd.line([0, yy, W, yy], fill=(0, 0, 0, int(60 * k)))
+        img.alpha_composite(sl)
+    img.alpha_composite(SCRIM)
+    words_caption(img, tt)
+    return img.convert("RGB")
+
+def stars(d, tt, a=1.0):
+    for (x, y, r, ph, sp) in STARS:
+        tw = .5 + .5 * math.sin(tt * 2.2 * sp + ph); v = int((90 + 150 * tw) * a)
+        x2 = x
+        d.ellipse([x2 - r, y - r, x2 + r, y + r], fill=(v, v, min(255, v + 25)))
+
+# ---------- camera ----------
+def cam(img, z, cx, cy, blur=0):
+    z = max(1.0, z); cw, ch = W / z, H / z
+    x0 = clamp(cx - cw / 2, 0, W - cw); y0 = clamp(cy - ch / 2, 0, H - ch)
+    out = img.crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch))).resize((W, H), Image.BILINEAR)
+    if blur > 0.5: out = out.filter(ImageFilter.BoxBlur(blur))
+    return out
+
+
+
+
+# ---------- audio ----------
+SR = 44100
+n = int(DUR * SR); ta = np.arange(n) / SR
+mix = np.zeros(n)
+def add(sig, t0, gain=1.0):
+    i0 = int(t0 * SR); L = min(len(sig), n - i0)
+    if L > 0: mix[i0:i0 + L] += gain * sig[:L]
+def note_freq(m): return 440 * 2 ** ((m - 69) / 12)
+def piano(m, dur=2.5, vel=1.0):
+    t = np.arange(int(dur * SR)) / SR; f = note_freq(m)
+    s = sum((1 / h ** 1.6) * np.sin(2 * np.pi * f * h * t * (1 + .0004 * h)) * np.exp(-t * (1.2 + .9 * h)) for h in range(1, 7))
+    s *= np.minimum(1, t / .006)
+    return vel * s
+BPM = 76; beat = 60 / BPM; bar = 4 * beat
+chords = [[57, 60, 64, 67], [53, 57, 60, 64], [48, 55, 60, 64], [55, 59, 62, 67]]  # Am7 Fmaj7 C G
+mel = [76, 74, 72, 71, 72, 69, 67, 69]
+t0 = 0.0; bi = 0
+while t0 < DUR:
+    ch = chords[bi % 4]
+    for j, m in enumerate(ch): add(piano(m, 3.2, .22), t0 + j * .025)
+    add(piano(ch[0] - 12, 3.2, .35), t0)
+    if bi >= 1:
+        for k in range(2): add(piano(mel[(2 * bi + k) % 8], 1.6, .16), t0 + (k * 2 + 1) * beat)
+    t0 += bar; bi += 1
+# drums from 3.0s (phone appears)
+def kick():
+    t = np.arange(int(.35 * SR)) / SR; f = 50 + 90 * np.exp(-t * 30)
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 9)
+def noise(dur, decay, hp=True):
+    s = np.random.default_rng(1).standard_normal(int(dur * SR)) * np.exp(-np.arange(int(dur * SR)) / SR * decay)
+    if hp: s = np.diff(s, prepend=0)
+    return s
+KICK, SNARE, HAT = kick(), noise(.25, 18) * .5, noise(.05, 90) * .25
+# vinyl crackle
+cr = np.zeros(n); idx = np.random.default_rng(5).integers(0, n, 1400); cr[idx] = np.random.default_rng(6).uniform(-.3, .3, 1400)
+mix += cr * .25
+# reverb (simple convolution)
+irl = int(1.6 * SR); ir = np.random.default_rng(9).standard_normal(irl) * np.exp(-np.arange(irl) / SR * 3.5); ir[0] = 1
+M = 1 << int(np.ceil(np.log2(n + irl)))
+wet = np.fft.irfft(np.fft.rfft(mix, M) * np.fft.rfft(ir * .06, M), M)[:n]
+mix = mix * .8 + wet * .5
+# sfx (dry)
+def whoosh(dur=.6):
+    s = np.random.default_rng(2).standard_normal(int(dur * SR)); tt2 = np.arange(len(s)) / SR
+    a = np.zeros_like(s); y = 0.0; env = np.sin(np.pi * tt2 / dur) ** 2
+    cut = .02 + .25 * env
+    for j in range(len(s)): y += cut[j] * (s[j] - y); a[j] = y
+    return a * env * 2.2
+WH = whoosh()
+
+# metro: rumble bed with rail clacks (loop-safe spacing), whooshes, typing, plane, message chime, other train passing
+rum = np.convolve(np.random.default_rng(81).standard_normal(n), np.ones(120) / 120, mode="same")
+mix += rum * 10 * (1 + .25 * np.sin(2 * np.pi * ta / DUR * 6))
+def pop(tp, g=.22):
+    tq = np.arange(int(.12 * SR)) / SR; add(np.sin(2 * np.pi * (600 + 900 * tq / .12) * tq) * np.exp(-tq * 30), tp, g)
+def ding(tp, g=.2):
+    for j, m in enumerate([88, 95]): add(piano(m, 1.0, 1.0), tp + j * .08, g)
+def click(tp, g=.06):
+    tq = np.arange(int(.025 * SR)) / SR; add(np.sin(2 * np.pi * 3200 * tq) * np.exp(-tq * 200), tp, g)
+CL = noise(.08, 40, False)
+for k in range(int(DUR / (DUR / 16))):
+    t0 = k * DUR / 16; add(CL, t0, .12); add(CL, t0 + .12, .09)
+for w_, ts in WORDS:
+    if w_.startswith("*"): pop(ts + VD, .12)
+add(WH, 4.2, .5); add(WH, 7.0, .45)
+for k in range(5): click(T_SEARCH - .5 + k * .09, .07)
+for j, m in enumerate([72, 67]): add(piano(m, 1.4, 1.0), T_SEARCH + .05 + j * .1, .1)
+pas = np.convolve(np.random.default_rng(82).standard_normal(int(5 * SR)), np.ones(60) / 60, mode="same") * np.sin(np.pi * np.arange(int(5 * SR)) / (5 * SR)) ** 2
+add(pas, T_TRAIN0, .9)
+add(WH[::-1].copy(), T_PLANE, .7)
+for j, m in enumerate([79, 84, 88]): add(piano(m, 1.6, 1.0), T_MSG + j * .08, .12)
+add(WH[::-1].copy(), 12.5, .5)
+mix *= np.minimum(1, (DUR - ta) / .3) * np.minimum(1, ta / .05)
+mix /= np.max(np.abs(mix)) + 1e-9
+with wave.open(OUT + ".wav", "wb") as w:
+    w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * .9 * 32767).astype(np.int16).tobytes())
+
+
+p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+                      "-i", OUT + ".wav",
+                      "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "medium", "-crf", "19",
+                      "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", OUT], stdin=subprocess.PIPE)
+for i in range(N): p.stdin.write(frame(i).tobytes())
+p.stdin.close(); p.wait(); print("done", OUT)
