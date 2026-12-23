@@ -89,6 +89,19 @@
       "posted_at": null
     },
     {
+      "id": "h01",
+      "type": "carousel",
+      "files": [
+        "h01-catalog-black.jpg",
+        "h01-catalog-white.jpg",
+        "h01-catalog-grey.jpg"
+      ],
+      "caption": "Three shades. One hoodie.\n\nThe COOPER WEAR Hoodie, with a sherpa-lined hood and tonal CW on the chest.\n\nBlack · Ice White · Grey\n\nOrder through the link in bio or DM us.\n\n#cooperwear #hoodie #egyptianbrand #madeinegypt",
+      "status": "pending",
+      "permalink": null,
+      "posted_at": null
+    },
+    {
       "id": "d07",
       "type": "carousel",
       "files": [
@@ -97,6 +110,19 @@
         "d07-neck-black.jpg"
       ],
       "caption": "Built to outlast the season.\n\nA heavy ribbed collar with clean twin stitching. It keeps its shape long after the first wear.\n\n#cooperwear #crewneck #egyptianbrand #madeinegypt #heavyweightfleece",
+      "status": "pending",
+      "permalink": null,
+      "posted_at": null
+    },
+    {
+      "id": "h02",
+      "type": "carousel",
+      "files": [
+        "h02-hood-black.jpg",
+        "h02-hood-white.jpg",
+        "h02-hood-grey.jpg"
+      ],
+      "caption": "The warmest part is the one you notice first.\n\nSoft sherpa lining inside the hood, finished with our woven label.\n\nBlack · Ice White · Grey\n\n#cooperwear #hoodie #egyptianbrand #madeinegypt #sherpa",
       "status": "pending",
       "permalink": null,
       "posted_at": null
@@ -115,12 +141,74 @@
       "posted_at": null
     },
     {
+      "id": "h03",
+      "type": "carousel",
+      "files": [
+        "h03-cords-black.jpg",
+        "h03-cords-white.jpg",
+        "h03-cords-grey.jpg"
+      ],
+      "caption": "Pull the cords. Settle in.\n\nFlat tipped drawcords and a hoodie that sits right from the first wear.\n\nBlack · Ice White · Grey\n\n#cooperwear #hoodie #egyptianbrand #madeinegypt #winterfit",
+      "status": "pending",
+      "permalink": null,
+      "posted_at": null
+    },
+    {
       "id": "d09",
       "type": "image",
       "files": [
         "d09-flatlay.jpg"
       ],
       "caption": "Black. Ice White. Baby Blue.\n\nThe only question is which one first.\n\n750 EGP. Order through the link in bio or DM us.\n\n#cooperwear #crewneck #egyptianbrand #madeinegypt",
+      "status": "pending",
+      "permalink": null,
+      "posted_at": null
+    },
+    {
+      "id": "h04",
+      "type": "carousel",
+      "files": [
+        "h04-pocket-black.jpg",
+        "h04-pocket-white.jpg",
+        "h04-pocket-grey.jpg"
+      ],
+      "caption": "Hands in, cold out.\n\nA roomy front pocket and a ribbed hem that keeps its shape.\n\nBlack · Ice White · Grey\n\n#cooperwear #hoodie #egyptianbrand #madeinegypt",
+      "status": "pending",
+      "permalink": null,
+      "posted_at": null
+    },
+    {
+      "id": "h05",
+      "type": "carousel",
+      "files": [
+        "h05-hanger-black.jpg",
+        "h05-hanger-white.jpg",
+        "h05-hanger-grey.jpg"
+      ],
+      "caption": "Off the hanger, into your rotation.\n\nThe COOPER WEAR Hoodie. Made for every cold morning this winter.\n\nBlack · Ice White · Grey\n\n#cooperwear #hoodie #egyptianbrand #madeinegypt",
+      "status": "pending",
+      "permalink": null,
+      "posted_at": null
+    },
+    {
+      "id": "h06",
+      "type": "carousel",
+      "files": [
+        "h06-cuff-black.jpg",
+        "h06-cuff-white.jpg"
+      ],
+      "caption": "Ribbed cuffs that stay put, wash after wash.\n\nSmall detail. You feel it every time you push your sleeves up.\n\n#cooperwear #hoodie #egyptianbrand #madeinegypt #inthedetails",
+      "status": "pending",
+      "permalink": null,
+      "posted_at": null
+    },
+    {
+      "id": "h07",
+      "type": "image",
+      "files": [
+        "h07-trio.jpg"
+      ],
+      "caption": "Black. Ice White. Grey.\n\nThe only question is which one first.\n\nOrder through the link in bio or DM us.\n\n#cooperwear #hoodie #egyptianbrand #madeinegypt",
       "status": "pending",
       "permalink": null,
       "posted_at": null
