@@ -53,6 +53,8 @@ Reference: creatorberry.ai "Dopamine Addiction Loop" reel (68s, 1080x1920, -14.6
 6. **Seamless loop.** The last frame goes back to the first frame (cards scatter again). No static end card. The CTA goes in the voice and caption over the final beat, and the last frame matches frame 0.
 7. **CTA with a reward.** "Comment LOOP and I'll send you…". For us: «اكتب "أنا" وهرد عليك برسالة» or similar, and we actually reply to everyone.
 
+8. **Hook at full strength on frame 0 (fixed 23 Dec).** The first caption group is drawn at full opacity from frame 0, not as a 42% ghost. In the shared `draw_group`, use `(1.0 if gi == 0 else .42) * fade` for not-yet-spoken words. Later groups can stay faint.
+
 Length: STORY reels go to 20-30s with 2 loops; SHORT stays 9-12s but also gets continuous VO, word captions and a loop ending.
 
 ## Instagram account in Composio (from 11 Dec 2026)
