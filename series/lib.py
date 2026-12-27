@@ -322,7 +322,7 @@ class Ep:
         for i,(kind,txt,a,b,ws) in enumerate(s.ch):
             nx=s.ch[i+1][2] if i+1<len(s.ch) else s.card+.2
             if kind=='S':
-                b=min(max(b+.35,a+.7),nx-.02)
+                b=min(max(b+.35,a+.7),nx-.08)
                 if a-.1<t<b+.2:
                     k=O(t,a-.05,a+.25)*(1-E(t,b-.15,b+.02));g.text(txt,540,1330+10*(1-O(t,a-.05,a+.35)),RP,fit(txt,RP,54),IV,k,LT)
             else:
