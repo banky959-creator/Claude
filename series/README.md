@@ -21,7 +21,7 @@ Hook readable alone within 3 s and visible from frame 0. Something new at least 
 1. Generate the text from `scripts.md` with creative_generate_speech (generations_count 1, voice and model above, with the tag).
 2. Get the finished run with creative_get_flow_run_status saved to a file, then `python3 getvo.py NN that-file.json`.
 3. `python3 check.py NN` (pip install faster-whisper soundfile) and compare word by word. Do not use the ElevenLabs transcription: it copies the script back and proves nothing. Report doubtful words to him; don't re-record on your own.
-4. If the episode says هودي: `pip install praat-parselmouth`, then `python3 formants.py vo/NN.mp3 vo/NN.json x`. After the h, the first number (F1) must stay under about 330 through the vowel. 600 falling to 300 means "hawdi", which is wrong: tell him and offer to redo only that sentence (about 45 credits, spliced in at the pauses as done in episode 1).
+4. If the episode says هودي: `pip install torch transformers`, then `python3 phones.py vo/NN.mp3 vo/NN.json x`. It prints the phonemes heard. Every هودي must read h + u/uː + d + i. `aʊ` or `oʊ` means "hawdi", which the owner has already rejected twice. Fix it BEFORE showing him: always written هُودي in the text; if one still comes out wrong, tell him and offer to redo only that sentence (about 50 credits) and splice it in at the pauses. Don't judge this word by formants.py or by check.py; both missed it.
 
 ## How to build an episode
 `pip install --break-system-packages pycairo` (numpy, opencv, Pillow and ffmpeg are normally there).
