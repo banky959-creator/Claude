@@ -1,3 +1,5 @@
+> **HOLD (27 Dec 2026): the owner rejected the narrator's voice.** The takes in `vo/` are not usable. Build no episode and approve nothing until this note is removed. If a scheduled run finds this note: do nothing except tell him once that the series is waiting for him to pick a voice.
+
 # «من البداية» reel series, @cooperwear.eg
 
 Intro on Fri 2027-01-01, episodes 1-12 from Sat 2027-01-02 to Wed 2027-01-13, about 21:00 Cairo, one a night.
