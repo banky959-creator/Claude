@@ -1,5 +1,5 @@
 {
-  "post_time": "daily 20:40 Africa/Cairo",
+  "post_time": "daily about 21:00 Africa/Cairo",
   "raw_base": "https://raw.githubusercontent.com/banky959-creator/Claude/claude/amazing-edison-bdalie/queue/",
   "items": [
     {
@@ -238,6 +238,38 @@
       "status": "pending",
       "permalink": null,
       "posted_at": null
+    }
+  ],
+  "series": [
+    {
+      "id": "s00",
+      "title": "المقدمة",
+      "date": "2027-01-01",
+      "type": "reel",
+      "files": [
+        "s00-intro.mp4"
+      ],
+      "cover": "s00-cover.jpg",
+      "ai_label": false,
+      "status": "approved",
+      "permalink": null,
+      "posted_at": null,
+      "caption": "فيه يوم كنت هقفل كوبر وير قبل ما تتولد.\n\nومعلش، اتأخرنا عليكم في الحكاية دي.\nسنة كاملة ورا الهودي والكرونيك، هنحكيها لكم من البداية. حلقة كل يوم، 9 بالليل.\n\nتفتكروا إيه اللي خلاني أكمّل؟\n\n#COOPERWEAR #من_البداية #براند_مصري #صنع_في_مصر"
+    },
+    {
+      "id": "s01",
+      "title": "المهندس والهودي",
+      "date": "2027-01-02",
+      "type": "reel",
+      "files": [
+        "s01.mp4"
+      ],
+      "cover": "s01-cover.jpg",
+      "ai_label": false,
+      "status": "review",
+      "permalink": null,
+      "posted_at": null,
+      "caption": "مبنى بيعيش خمسين سنة، وهودي مات في كام غسلة.\n\nأنا مهندس معماري، وشغلي إن الحاجة تفضل واقفة. ومن هنا جه السؤال اللي بدأ كل ده.\n\nالحلقة 1 من 12 · من البداية\n\nإيه أكتر قطعة حبيتها وماتت منك بدري؟\n\nالحلقة الجاية بكرة 9 بالليل.\n\n#COOPERWEAR #من_البداية #براند_مصري #صنع_في_مصر #هودي"
     }
   ]
 }
