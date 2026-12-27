@@ -1,5 +1,3 @@
-> **HOLD (27 Dec 2026): the owner rejected the narrator's voice.** The takes in `vo/` are not usable. Build no episode and approve nothing until this note is removed. If a scheduled run finds this note: do nothing except tell him once that the series is waiting for him to pick a voice.
-
 # «من البداية» reel series, @cooperwear.eg
 
 Intro on Fri 2027-01-01, episodes 1-12 from Sat 2027-01-02 to Wed 2027-01-13, about 21:00 Cairo, one a night.
@@ -9,7 +7,9 @@ Status lives in `queue/queue.json` under the key `series` (`review` -> `approved
 - He sees every episode before it goes out. Only he can move an episode from `review` to `approved`.
 - No faces (a hand alone is fine). No price in captions. Never name a supplier, a factory or his friend.
 - Real logo only: `mark.png`, `word.png` (or its outline via `markline`). Garment photos are never cut out of their background and never invented; use only the images in `queue/` and `src/`.
-- Never use Higgsfield. No new voice takes: all 12 are recorded in `vo/`. If a word must be redone, ask him first.
+- Never use Higgsfield. Narrator: **Omda** (ElevenLabs voice id fCbDHJoEtU6DEDqiP41q, model eleven_v4), chosen by the owner on 27 Dec 2026 after he rejected the first narrator. Never use another voice.
+- Credits: he was upset that 12 takes were wasted. Record ONLY the episode being built, ONE take, and only after the previous episode is `approved` or `posted`. A second take needs his OK first.
+- WARNING: `vo/02` to `vo/12` still hold the REJECTED narrator's takes until an episode is re-recorded. Never build from them; `getvo.py` overwrites the pair. A `vo/NN` pair is Omda's only if `ep01.py`-style file `epNN.py` exists too.
 - Episodes that show Gemini close-ups (8 to 12) get `"ai_label": true`. Line-drawing episodes get `false`.
 - Never invent facts about his life. Everything on screen comes from the voiceover.
 
@@ -17,9 +17,14 @@ Status lives in `queue/queue.json` under the key `series` (`review` -> `approved
 Thin technical lines that draw themselves on charcoal, 1080x1920, 30 fps. BG #151515, text and logo #F1EAD9 (IV), lines #D6D0C1 (LN), gold #B9A37E (GD) for ONE thing per scene, #867E70 (DEAD) for what died or failed, #4A4743 (DM) for faint detail. Amiri = headlines, Readex Pro Light = subtitles, Bodoni Moda = numbers.
 Hook readable alone within 3 s and visible from frame 0. Something new at least every 5 s and no scene that sits still for more than about 1.5 s. Every episode closes its own question and opens the next one. The line "next episode tomorrow at 9" is only on the end card, never spoken.
 
+## Voice for an episode
+1. Generate the text from `scripts.md` with creative_generate_speech (generations_count 1, voice and model above, with the tag).
+2. Get the finished run with creative_get_flow_run_status saved to a file, then `python3 getvo.py NN that-file.json`.
+3. `python3 check.py NN` (pip install faster-whisper soundfile) and compare word by word. Do not use the ElevenLabs transcription: it copies the script back and proves nothing. Report doubtful words to him; don't re-record on your own.
+
 ## How to build an episode
 `pip install --break-system-packages pycairo` (numpy, opencv, Pillow and ffmpeg are normally there).
-1. Copy the structure of `ep01.py` (the approved-style reference): `CH` = chunks covering the whole voiceover word for word (same word count as `vo/NN.json`; `H` = Amiri headline with `|` for the line break, `S` = subtitle), scene functions `fn(s,g,t,a)` timed with `s.c(k)` chunk start, `s.e(k)` chunk end, `s.wd(k,j)` word start, then `EP=Ep(n,CH,scenes,(line1,title,line3),)`.
+1. Copy the structure of `ep01.py` (the approved-style reference): `CH` = chunks covering the whole voiceover word for word (same word count as `vo/NN.json`; `H` = Amiri headline with `|` for the line break, `S` = subtitle), scene functions `fn(s,g,t,a)` timed with `s.c(k)` chunk start, `s.e(k)` chunk end, `s.wd(k,j)` word start, then `EP=Ep(n,CH,scenes,(line1,title,line3))`.
 2. `python3 epNN.py sheet sNN.png 0 1 2 ...` and LOOK at the sheet: overlaps, clipping, empty or frozen moments, more than one gold thing, text legibility. Art area y 440-1180, headlines at 1262/1392, subtitles at 1330, logo 1590.
 3. `./build.sh NN 'cover|title'` renders the mp4 and cover to `out/` and prints levels (about -14 LUFS, peak under -1). Then look at frames of the final mp4.
 4. Copy to `queue/sNN.mp4` and `queue/sNN-cover.jpg`, add the `series` entry with status `review`, commit, push.
@@ -37,7 +42,7 @@ Useful pieces in `lib.py`: building, tower (12 windows), axes, dimv/dimh, hood (
 **9 · سنة** next: «الرسم التنفيذي». 12 months flipping around a hoodie that never changes; drum for washing; three checks: sleeve (cuff photo), colour, collar (d03-label-black; d07 has printed text, avoid); ولا حاجة; هي دي in gold; last beat = a seam starts running.
 **10 · الرسم التنفيذي** next: «تفصيلتين». Hoodie as a construction sheet with axes and dimensions; flat pattern pieces; nested size outlines; foundation / columns / design labels; assembled into h05-hanger-black; last beat = two small rings.
 **11 · التفاصيل** next: «الكرتونة وصلت». d10-logo-black macro; مش عايزها تزعّق… عايزها تتعرف as headline; h03-cords-black cropped BELOW the neck, gold width dimension on the flat cord; 12 ticks; last beat = closed carton.
-**12 · الدور الأول** last episode, end card: «ده الدور الأول بس» / «اكتبلنا الدور الجاي». Carton opens; route, dead samples, half mark, قوم rise out of it one by one; first piece = h05-hanger-black; عاش headline; the 12-window building completes and dashed new floors appear on top. Recorded in the «أول قطعة خرجت» version; if he supplies a real customer message with permission before 10 January, ask whether to re-record.
+**12 · الدور الأول** last episode, end card: «ده الدور الأول بس» / «اكتبلنا الدور الجاي». Carton opens; route, dead samples, half mark, قوم rise out of it one by one; first piece = h05-hanger-black; عاش headline; the 12-window building completes and dashed new floors appear on top. The script is the «أول قطعة خرجت» version. BEFORE recording, ask him whether he has a real customer message with permission; if not, record as written.
 
-## Pronunciation to flag to him (an independent transcription heard these oddly)
-Ep 2: بيتبنيش / تتبني. Ep 3: ما يسرّبش, عايزه. Ep 4: مبنى, هيبنيها. Ep 7: بمصانعها. Ep 9: الياقة. Ep 10: يقف صح. The rest matched.
+## Pronunciation to flag to him
+Ep 1: first word مبنى. For later episodes, whatever `check.py` hears differently from the script.
