@@ -1,0 +1,1 @@
+Source of the approved intro (`queue/s00-intro.mp4`, Omda, 21.3 s, 639 frames). `reel.py` expects `fonts/`, `mark.png` and `word.png` from `series/` next to it. Render: `python3 reel.py render out.mp4 0 639`, then mux with `mix.flac`.
