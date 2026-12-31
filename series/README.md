@@ -47,3 +47,4 @@ Useful pieces in `lib.py`: building, tower (12 windows), axes, dimv/dimh, hood (
 
 ## Pronunciation to flag to him
 Ep 1: first word مبنى. For later episodes, whatever `check.py` hears differently from the script.
+Ep 5: the take said the first محل as "mahel"; the owner caught it on 31 Dec 2026. Fixed without a new take by `fixvowel.py` (original take in `vo/05_take.mp3`). `check.py` missed it: also look at the vowels of the first words with a phoneme model.
